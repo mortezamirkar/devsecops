@@ -1,0 +1,65 @@
+{
+  "slug": "1-2-1-Secure-coding",
+  "checklist": [
+    { "id": "c1", "text": "I know secure coding is continuous enablement, not a one-off training day." },
+    { "id": "c2", "text": "I can name practical learning paths (Proactive Controls, Juice Shop, code review checklists)." },
+    { "id": "c3", "text": "I understand training should match stack and real vulnerabilities your org sees." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A strong starting reference for developers is:",
+      "choices": [
+        "OWASP Proactive Controls",
+        "Only vendor marketing blogs",
+        "Only hardware RAID manuals",
+        "Only office Wi-Fi passwords"
+      ],
+      "answer": 0,
+      "explain": "Proactive Controls list concrete controls developers should implement."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Hands-on labs (e.g. Juice Shop) improve retention versus slides alone.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Practice and feedback loops beat passive presentations."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "Secure coding training is most effective when:",
+      "choices": [
+        "Tied to your languages, frameworks, and past incidents",
+        "Identical for every company regardless of stack",
+        "Done only after production breaches",
+        "Restricted to security team members only"
+      ],
+      "answer": 0,
+      "explain": "Context-specific training transfers to day-to-day coding."
+    }
+  ],
+  "lab": {
+    "title": "Personal secure-coding plan",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List your primary stack (language + framework) and 3 relevant vulnerability classes.",
+        "expect": "Stack + 3 classes (e.g. injection, authZ, SSRF)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Schedule one hands-on lab session (Juice Shop, WebGoat, or SecureFlag) this week.",
+        "expect": "Calendar block or completed lab note"
+      },
+      {
+        "id": "s3",
+        "instruction": "Write a 5-item PR review checklist for your next feature.",
+        "expect": "Checklist you can paste into PRs"
+      }
+    ]
+  }
+}

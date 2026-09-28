@@ -1,0 +1,53 @@
+{
+  "slug": "2-2-1-3-Linting-code",
+  "checklist": [
+    { "id": "c1", "text": "I know linters catch stylistic and some security-relevant issues early." },
+    { "id": "c2", "text": "I understand security-focused rulesets complement general linting." },
+    { "id": "c3", "text": "I can place linting in pre-commit and CI for consistency." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Linting is most effective when:",
+      "choices": [
+        "Run locally and in CI with an agreed ruleset",
+        "Only run once a year",
+        "Disabled on main to save time",
+        "Replacing all design reviews"
+      ],
+      "answer": 0,
+      "explain": "Consistent local+CI feedback prevents style/security drift."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Security plugins/rules for ESLint, Bandit, or similar can catch insecure patterns.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Security-aware linters add high-signal checks beyond style."
+    }
+  ],
+  "lab": {
+    "title": "Enable a linter with a security rule",
+    "prereqs": ["A small project in your language"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Run your ecosystem linter on the project (or initialize one).",
+        "command": "npx eslint . --max-warnings 0 || python -m bandit -r . || echo \"Run your stack's linter\"",
+        "expect": "Linter executes and reports issues or clean result"
+      },
+      {
+        "id": "s2",
+        "instruction": "Enable or note one security-oriented rule relevant to your stack.",
+        "expect": "Rule name documented"
+      },
+      {
+        "id": "s3",
+        "instruction": "Add the linter to pre-commit or CI (even as a draft job).",
+        "expect": "Config snippet or job outline saved"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "2-4-3-Mobile-Application-Security-Test",
+  "checklist": [
+    { "id": "c1", "text": "I know mobile testing covers client storage, crypto, transport, and platform misuse." },
+    { "id": "c2", "text": "I can point to MASVS/MASTG as OWASP mobile references." },
+    { "id": "c3", "text": "I understand mobile apps need both static and dynamic analysis." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "OWASP MASVS is mainly:",
+      "choices": [
+        "A mobile application security verification standard",
+        "A container image signer",
+        "A cloud cost calculator",
+        "A CSS framework"
+      ],
+      "answer": 0,
+      "explain": "MASVS defines mobile security requirements; MASTG provides testing guidance."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Storing long-lived tokens in insecure local storage is a common mobile risk.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Insecure storage on device is a frequent mobile finding."
+    }
+  ],
+  "lab": {
+    "title": "Mobile security smoke checklist",
+    "prereqs": ["A mobile app you can inspect (or a public sample)"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List platform (iOS/Android) and how secrets/tokens are stored.",
+        "expect": "Storage mechanism noted"
+      },
+      {
+        "id": "s2",
+        "instruction": "Check TLS usage and certificate pinning stance for API calls.",
+        "expect": "Transport notes"
+      },
+      {
+        "id": "s3",
+        "instruction": "Map 3 MASVS-inspired controls you would verify next (backup, logging, crypto).",
+        "expect": "Three verification items"
+      }
+    ]
+  }
+}

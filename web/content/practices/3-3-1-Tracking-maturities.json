@@ -1,0 +1,52 @@
+{
+  "slug": "3-3-1-Tracking-maturities",
+  "checklist": [
+    { "id": "c1", "text": "I know maturity tracking turns guideline levels into a measurable roadmap." },
+    { "id": "c2", "text": "I understand Starter → Intermediate → Advanced should be progressive." },
+    { "id": "c3", "text": "I can pick a few KPIs instead of tracking everything at once." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A useful maturity dashboard shows:",
+      "choices": [
+        "Current level per practice area and next target actions",
+        "Only vanity traffic metrics",
+        "Random CVE counts with no owners",
+        "Nothing actionable"
+      ],
+      "answer": 0,
+      "explain": "Maturity views should drive prioritized improvements."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Trying to jump every practice to Advanced in one quarter is usually realistic.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Progressive adoption avoids burnout and tool abandonment."
+    }
+  ],
+  "lab": {
+    "title": "Score three practices",
+    "prereqs": ["Guideline maturity sections"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick 3 topics (e.g. SAST, secrets, vuln mgmt) and score Starter/Intermediate/Advanced.",
+        "expect": "Three scores"
+      },
+      {
+        "id": "s2",
+        "instruction": "For the lowest score, write the next Intermediate criterion to achieve.",
+        "expect": "One clear next criterion"
+      },
+      {
+        "id": "s3",
+        "instruction": "Define a quarterly KPI (coverage %, MTTR, gate pass rate).",
+        "expect": "One KPI with target"
+      }
+    ]
+  }
+}

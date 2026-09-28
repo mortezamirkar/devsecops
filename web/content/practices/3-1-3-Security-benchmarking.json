@@ -1,0 +1,52 @@
+{
+  "slug": "3-1-3-Security-benchmarking",
+  "checklist": [
+    { "id": "c1", "text": "I know benchmarks (CIS, vendor baselines) provide measurable configuration targets." },
+    { "id": "c2", "text": "I understand scoring helps track improvement over time." },
+    { "id": "c3", "text": "I can prioritize benchmark failures by risk, not only by count." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "CIS benchmarks are primarily:",
+      "choices": [
+        "Consensus configuration hardening guidelines",
+        "Marketing KPI dashboards only",
+        "Replacement for threat modeling",
+        "Mobile UI kits"
+      ],
+      "answer": 0,
+      "explain": "CIS provides detailed secure configuration recommendations."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "You should accept every benchmark control without considering your threat model.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Apply benchmarks with risk context and justified exceptions."
+    }
+  ],
+  "lab": {
+    "title": "Benchmark gap triage",
+    "prereqs": ["Article read", "Optional CIS report for a system"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick a target (OS, K8s, cloud account) and a benchmark family.",
+        "expect": "Target + benchmark named"
+      },
+      {
+        "id": "s2",
+        "instruction": "List 5 likely gaps and mark fix / accept / investigate.",
+        "expect": "Five triaged gaps"
+      },
+      {
+        "id": "s3",
+        "instruction": "Schedule the top 2 fixes and define a re-score date.",
+        "expect": "Plan with dates"
+      }
+    ]
+  }
+}

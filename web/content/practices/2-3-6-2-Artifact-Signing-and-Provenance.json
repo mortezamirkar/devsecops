@@ -1,0 +1,53 @@
+{
+  "slug": "2-3-6-2-Artifact-Signing-and-Provenance",
+  "checklist": [
+    { "id": "c1", "text": "I know signing proves who produced an artifact and that it was not altered." },
+    { "id": "c2", "text": "I understand provenance metadata describes how/where the build happened." },
+    { "id": "c3", "text": "I can name ecosystems like Sigstore/cosign for container signing." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Artifact signing primarily helps you:",
+      "choices": [
+        "Verify integrity and authenticity before deploy",
+        "Speed up unit tests",
+        "Replace network firewalls",
+        "Encrypt disk backups only"
+      ],
+      "answer": 0,
+      "explain": "Signatures let deployers reject tampered or unknown builds."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "SLSA provenance complements signatures by documenting the build process.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Provenance answers how the artifact was built, not only that a key signed it."
+    }
+  ],
+  "lab": {
+    "title": "Plan a signing workflow",
+    "prereqs": ["Article read", "Optional: Docker + cosign"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Identify which artifacts you ship (container images, packages, binaries).",
+        "expect": "Artifact list"
+      },
+      {
+        "id": "s2",
+        "instruction": "Optional: try cosign keyless or key-based sign/verify on a lab image.",
+        "command": "cosign version || echo \"Install cosign, then: cosign sign/verify a lab image\"",
+        "expect": "Tool available or install notes captured"
+      },
+      {
+        "id": "s3",
+        "instruction": "Write the policy: \"deploy only if signature verifies and provenance meets level X\".",
+        "expect": "One-sentence admission policy"
+      }
+    ]
+  }
+}

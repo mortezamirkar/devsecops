@@ -1,0 +1,52 @@
+{
+  "slug": "3-3-3-ASPM",
+  "checklist": [
+    { "id": "c1", "text": "I know ASPM correlates AppSec findings with application context and risk." },
+    { "id": "c2", "text": "I understand ASPM aims to reduce noise and prioritize what matters." },
+    { "id": "c3", "text": "I can relate ASPM to inventories, ownership, and cross-tool workflows." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "ASPM is best described as:",
+      "choices": [
+        "Application security posture management across tools and apps",
+        "Only antivirus for laptops",
+        "Only DNS filtering",
+        "Only physical badge access"
+      ],
+      "answer": 0,
+      "explain": "ASPM platforms unify and prioritize application security signal."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "ASPM value depends on accurate app inventory and ownership metadata.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Without knowing what apps exist and who owns them, posture is guesswork."
+    }
+  ],
+  "lab": {
+    "title": "ASPM readiness checklist",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Inventory 5 applications with owner, criticality, and repo/pipeline links.",
+        "expect": "Mini CMDB rows"
+      },
+      {
+        "id": "s2",
+        "instruction": "List security tools feeding each app and whether findings are correlated today.",
+        "expect": "Tool coverage matrix"
+      },
+      {
+        "id": "s3",
+        "instruction": "Define one \"posture score\" idea (e.g. weighted open criticals + coverage gaps).",
+        "expect": "Scoring formula sketch"
+      }
+    ]
+  }
+}

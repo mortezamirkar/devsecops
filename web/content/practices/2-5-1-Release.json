@@ -1,0 +1,52 @@
+{
+  "slug": "2-5-1-Release",
+  "checklist": [
+    { "id": "c1", "text": "I know secure release includes provenance, approvals, and change traceability." },
+    { "id": "c2", "text": "I understand releases should only ship artifacts that passed security gates." },
+    { "id": "c3", "text": "I can relate release notes/SBOMs to incident response readiness." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A secure release process should ensure:",
+      "choices": [
+        "Only gated, attributable artifacts are promoted",
+        "Anyone can overwrite production tags silently",
+        "Security findings are never reviewed",
+        "SBOMs are deleted after build"
+      ],
+      "answer": 0,
+      "explain": "Promotion must preserve integrity and auditability."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Human approvals for high-risk releases can complement automated gates.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Environment protection and change control remain useful for critical systems."
+    }
+  ],
+  "lab": {
+    "title": "Release checklist for one service",
+    "prereqs": ["A service you release"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Document current release steps from build artifact to production.",
+        "expect": "Ordered release path"
+      },
+      {
+        "id": "s2",
+        "instruction": "Mark where security evidence is checked (scans, signatures, approvals).",
+        "expect": "Evidence checkpoints labeled"
+      },
+      {
+        "id": "s3",
+        "instruction": "Add missing items: SBOM attach, signature verify, rollback owner.",
+        "expect": "Updated checklist with owners"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "2-7-5-VDP-and-Bug-bounty",
+  "checklist": [
+    { "id": "c1", "text": "I know a VDP invites coordinated disclosure; bug bounties add rewards." },
+    { "id": "c2", "text": "I understand scope, safe harbor, and response SLAs protect researchers and the org." },
+    { "id": "c3", "text": "I can start with a VDP before a full paid bounty if immature." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A Vulnerability Disclosure Policy primarily:",
+      "choices": [
+        "Tells researchers how to report issues safely and what is in scope",
+        "Automatically patches all servers",
+        "Replaces SAST",
+        "Is only a marketing banner"
+      ],
+      "answer": 0,
+      "explain": "VDPs set expectations for external reporting and handling."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Launching a bounty without triage capacity often creates backlog chaos.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Programs need process and people before volume incentives."
+    }
+  ],
+  "lab": {
+    "title": "Draft a minimal VDP outline",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Write in-scope / out-of-scope assets in 10 lines.",
+        "expect": "Scope section"
+      },
+      {
+        "id": "s2",
+        "instruction": "Define submission channel and first-response SLA (e.g. 3 business days).",
+        "expect": "Channel + SLA"
+      },
+      {
+        "id": "s3",
+        "instruction": "Add a safe-harbor statement and a note on duplicate handling.",
+        "expect": "Policy clauses drafted"
+      }
+    ]
+  }
+}

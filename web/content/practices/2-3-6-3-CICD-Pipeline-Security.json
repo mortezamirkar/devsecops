@@ -1,0 +1,52 @@
+{
+  "slug": "2-3-6-3-CICD-Pipeline-Security",
+  "checklist": [
+    { "id": "c1", "text": "I know pipelines need least-privilege tokens, secret hygiene, and trusted runners." },
+    { "id": "c2", "text": "I understand malicious workflows can steal secrets or poison builds." },
+    { "id": "c3", "text": "I can list controls: pin actions, isolate jobs, protect environments, audit OIDC." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A common CI/CD hardening practice is:",
+      "choices": [
+        "Least-privilege credentials and pinned third-party actions",
+        "Sharing one admin PAT across all repos forever",
+        "Printing secrets in logs for debugging in production",
+        "Allowing unreviewed workflow changes on default branch"
+      ],
+      "answer": 0,
+      "explain": "Reduce token power and lock dependency versions of Actions/tasks."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Fork PRs running privileged workflows can be an attack path if misconfigured.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Untrusted code in CI with secrets is a classic pipeline risk."
+    }
+  ],
+  "lab": {
+    "title": "Pipeline threat walkthrough",
+    "prereqs": ["One CI workflow/YAML you can read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List secrets and permissions used by the workflow.",
+        "expect": "Secrets + permission scopes noted"
+      },
+      {
+        "id": "s2",
+        "instruction": "Check whether third-party actions/tasks are pinned to a SHA/version.",
+        "expect": "Pinned vs floating list"
+      },
+      {
+        "id": "s3",
+        "instruction": "Propose 3 hardening changes (OIDC, environment protection, fork restrictions, etc.).",
+        "expect": "Three concrete changes"
+      }
+    ]
+  }
+}

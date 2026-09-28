@@ -1,0 +1,52 @@
+{
+  "slug": "2-7-1-Cloud-Native-Security",
+  "checklist": [
+    { "id": "c1", "text": "I know cloud-native security spans identity, network, workload, and config posture." },
+    { "id": "c2", "text": "I can relate CNAPP/CSPM/CWPP concepts at a high level." },
+    { "id": "c3", "text": "I understand Kubernetes RBAC, namespaces, and admission policies matter." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "CSPM primarily focuses on:",
+      "choices": [
+        "Cloud configuration posture and compliance misconfigurations",
+        "Only mobile UI theming",
+        "Only JVM garbage collection",
+        "Only email SPF records"
+      ],
+      "answer": 0,
+      "explain": "CSPM continuously assesses cloud resource configurations."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Excessive cluster-admin bindings are a common Kubernetes identity risk.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Over-privileged RBAC expands blast radius."
+    }
+  ],
+  "lab": {
+    "title": "Cloud-native posture snapshot",
+    "prereqs": ["Access to a cloud or K8s lab (read-only OK)"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List your critical cloud assets (clusters, buckets, IAM roles).",
+        "expect": "Asset inventory outline"
+      },
+      {
+        "id": "s2",
+        "instruction": "Check one identity or network control (RBAC binding or security group) for least privilege.",
+        "expect": "Finding or confirmation"
+      },
+      {
+        "id": "s3",
+        "instruction": "Pick one CNAPP/CSPM control you would enable first and why.",
+        "expect": "Prioritized control + rationale"
+      }
+    ]
+  }
+}

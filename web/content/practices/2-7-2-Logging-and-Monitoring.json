@@ -1,0 +1,52 @@
+{
+  "slug": "2-7-2-Logging-and-Monitoring",
+  "checklist": [
+    { "id": "c1", "text": "I know security logging needs authenticity, retention, and alerting—not only collection." },
+    { "id": "c2", "text": "I understand logs must avoid sensitive data while remaining useful for detection." },
+    { "id": "c3", "text": "I can name detections: auth failures, privilege changes, deploy anomalies." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A common logging anti-pattern is:",
+      "choices": [
+        "Logging secrets/PII in plaintext",
+        "Centralizing auth logs",
+        "Alerting on repeated failed logins",
+        "Protecting log integrity"
+      ],
+      "answer": 0,
+      "explain": "Sensitive data in logs creates new exposure and compliance risk."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Detection without on-call ownership rarely improves response times.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Alerts need clear owners and runbooks."
+    }
+  ],
+  "lab": {
+    "title": "Design three high-signal alerts",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List security-relevant log sources for one app (auth, API gateway, CI, cloud audit).",
+        "expect": "Source list"
+      },
+      {
+        "id": "s2",
+        "instruction": "Define 3 alerts with condition, severity, and owner.",
+        "expect": "Three alert definitions"
+      },
+      {
+        "id": "s3",
+        "instruction": "Write a 5-step runbook for the highest-severity alert.",
+        "expect": "Short runbook"
+      }
+    ]
+  }
+}
