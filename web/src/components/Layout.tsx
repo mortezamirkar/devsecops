@@ -1,8 +1,10 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useProgress } from "../progress";
+import { useTheme } from "../theme-context";
 
 export function Layout() {
   const { completion } = useProgress();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div className="shell">
@@ -22,11 +24,26 @@ export function Layout() {
             Progress
           </NavLink>
         </nav>
-        <div className="progress-ring" title="Overall completion">
-          <div className="bar">
-            <span style={{ width: `${completion.percent}%` }} />
+        <div className="topbar-end">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+          >
+            <span className="theme-toggle-track" aria-hidden="true">
+              <span className="theme-toggle-thumb" data-mode={theme} />
+              <span className="theme-icon sun">☀</span>
+              <span className="theme-icon moon">☾</span>
+            </span>
+          </button>
+          <div className="progress-ring" title="Overall completion">
+            <div className="bar">
+              <span style={{ width: `${completion.percent}%` }} />
+            </div>
+            <span>{completion.percent}%</span>
           </div>
-          <span>{completion.percent}%</span>
         </div>
       </header>
       <main className="main">
