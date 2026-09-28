@@ -1,0 +1,61 @@
+{
+  "slug": "2-3-1-1-Static-Application-Security-Testing",
+  "checklist": [
+    { "id": "c1", "text": "I know SAST analyzes source/bytecode without executing the app." },
+    { "id": "c2", "text": "I understand false positives need tuning and developer triage." },
+    { "id": "c3", "text": "I can place SAST in CI on PRs or main builds." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "SAST is strongest at finding:",
+      "choices": [
+        "Code patterns and insecure coding issues early",
+        "Only runtime auth bypasses in production",
+        "Only container base-image CVEs",
+        "Only misconfigured cloud IAM"
+      ],
+      "answer": 0,
+      "explain": "SAST targets source-level weaknesses before runtime."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Turning on every rule at error severity on day one is usually a good idea.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Start with high-signal rules and grow; noise kills adoption."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "A lightweight open-source SAST option often used in CI is:",
+      "choices": ["Semgrep", "Only Burp Suite", "Only Wireshark", "Only Terraform"],
+      "answer": 0,
+      "explain": "Semgrep is commonly used for customizable static rules in pipelines."
+    }
+  ],
+  "lab": {
+    "title": "Run Semgrep on a sample app",
+    "prereqs": ["Docker or Semgrep CLI"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Clone or open a small sample app (or use a local folder with intentional insecure code).",
+        "expect": "Source tree available"
+      },
+      {
+        "id": "s2",
+        "instruction": "Run Semgrep with a community ruleset.",
+        "command": "docker run --rm -v \"%cd%:/src\" docker.arvancloud.ir/returntocorp/semgrep:latest semgrep --config=auto /src || docker run --rm -v \"${PWD}:/src\" returntocorp/semgrep semgrep --config=auto /src",
+        "expect": "Findings printed; you can explain at least one"
+      },
+      {
+        "id": "s3",
+        "instruction": "Write one custom rule idea relevant to your stack (even if you do not implement it yet).",
+        "expect": "A short rule description aligned to a real risk"
+      }
+    ]
+  }
+}

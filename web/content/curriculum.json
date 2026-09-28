@@ -1,0 +1,87 @@
+{
+  "modules": [
+    {
+      "id": "intro",
+      "title": "Intro",
+      "slugs": ["0-1-Intro", "0-2-Overview", "0-3-Frameworks-and-Standards"]
+    },
+    {
+      "id": "people",
+      "title": "People",
+      "slugs": [
+        "1-1-1-Security-champions",
+        "1-1-2-Roles-and-Responsibilities",
+        "1-2-1-Secure-coding",
+        "1-2-2-Security-CICD",
+        "1-2-3-Security-culture-and-awareness"
+      ]
+    },
+    {
+      "id": "design-develop",
+      "title": "Design & Develop",
+      "slugs": [
+        "2-1-1-Threat-modeling",
+        "2-1-2-Secure-design-and-requirements",
+        "2-2-1-1-Pre-commit",
+        "2-2-1-2-Secrets-Management",
+        "2-2-1-3-Linting-code",
+        "2-2-1-4-Repository-Hardening",
+        "2-2-2-IDE-and-AI-assisted-development"
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build",
+      "slugs": [
+        "2-3-1-1-Static-Application-Security-Testing",
+        "2-3-2-1-Software-Composition-Analysis",
+        "2-3-3-1-Container-Scanning",
+        "2-3-3-2-Container-Hardening",
+        "2-3-4-1-Infrastructure-as-Code-Scanning",
+        "2-3-5-Security-Gates",
+        "2-3-6-1-SBOM",
+        "2-3-6-2-Artifact-Signing-and-Provenance",
+        "2-3-6-3-CICD-Pipeline-Security"
+      ]
+    },
+    {
+      "id": "test-release",
+      "title": "Test, Release & Deploy",
+      "slugs": [
+        "2-4-1-Interactive-Application-Security-Testing",
+        "2-4-2-Dynamic-Application-Security-Testing",
+        "2-4-3-Mobile-Application-Security-Test",
+        "2-4-4-API-Security",
+        "2-4-5-Misconfiguration-Check",
+        "2-5-1-Release",
+        "2-6-1-Deploy"
+      ]
+    },
+    {
+      "id": "operate",
+      "title": "Operate",
+      "slugs": [
+        "2-7-1-Cloud-Native-Security",
+        "2-7-2-Logging-and-Monitoring",
+        "2-7-3-Pentest",
+        "2-7-4-Vulnerability-Management",
+        "2-7-5-VDP-and-Bug-bounty",
+        "2-7-6-Breach-and-attack-simulation"
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "Governance",
+      "slugs": [
+        "3-1-1-Compliance-Auditing",
+        "3-1-2-Policy-as-code",
+        "3-1-3-Security-benchmarking",
+        "3-2-Data-protection",
+        "3-3-1-Tracking-maturities",
+        "3-3-2-Central-vulnerability-management-dashboard",
+        "3-3-3-ASPM",
+        "3-4-AI-Governance-and-Risk"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "2-3-3-1-Container-Scanning",
+  "checklist": [
+    { "id": "c1", "text": "I know container scanning checks images for OS/app CVEs and risky configs." },
+    { "id": "c2", "text": "I understand scanning should run in CI before deploy." },
+    { "id": "c3", "text": "I can explain base-image choice impact on vulnerability noise." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Container scanning usually happens on:",
+      "choices": [
+        "Built images (and sometimes Dockerfiles)",
+        "Only markdown documentation",
+        "Only browser cookies",
+        "Only TLS certificates"
+      ],
+      "answer": 0,
+      "explain": "Image and Dockerfile analysis catches package and config risk before runtime."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Using minimal/distroless base images often reduces vulnerability surface.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Fewer packages generally means fewer CVEs and a smaller attack surface."
+    }
+  ],
+  "lab": {
+    "title": "Scan a public image with Trivy",
+    "prereqs": ["Docker"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pull a small image to scan (example: alpine).",
+        "command": "docker pull docker.arvancloud.ir/library/alpine:3.20 || docker pull alpine:3.20",
+        "expect": "Image available locally"
+      },
+      {
+        "id": "s2",
+        "instruction": "Scan the image with Trivy.",
+        "command": "docker run --rm aquasec/trivy:latest image alpine:3.20",
+        "expect": "Vulnerability report generated"
+      },
+      {
+        "id": "s3",
+        "instruction": "Note one HIGH/CRITICAL finding (if any) and the fix version guidance.",
+        "expect": "A triage note tied to a CVE or package"
+      }
+    ]
+  }
+}

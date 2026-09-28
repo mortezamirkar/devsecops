@@ -1,0 +1,54 @@
+{
+  "slug": "2-3-2-1-Software-Composition-Analysis",
+  "checklist": [
+    { "id": "c1", "text": "I know SCA finds known vulnerabilities in third-party dependencies." },
+    { "id": "c2", "text": "I understand fix options: upgrade, replace, or accept with rationale." },
+    { "id": "c3", "text": "I can wire SCA into CI to fail on critical CVEs." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "SCA primarily analyzes:",
+      "choices": [
+        "Dependency manifests and lockfiles / package graphs",
+        "Only network traffic at runtime",
+        "Only Kubernetes RBAC",
+        "Only UI accessibility"
+      ],
+      "answer": 0,
+      "explain": "SCA focuses on open-source and third-party component risk."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "A dependency can be vulnerable even if you never call the vulnerable function.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Reachability helps prioritize, but presence still matters for inventory and policy."
+    }
+  ],
+  "lab": {
+    "title": "Scan dependencies with a free SCA tool",
+    "prereqs": ["Node, Python, or another app with a lockfile", "Optional: Docker"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "In a project with package-lock.json, run npm audit (or the equivalent for your ecosystem).",
+        "command": "npm audit",
+        "expect": "A report of known issues (even if zero)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Pick one finding and decide: upgrade, replace, or accept with a written reason.",
+        "expect": "A triage decision recorded"
+      },
+      {
+        "id": "s3",
+        "instruction": "Optional: run OSV-Scanner or Trivy fs against the project.",
+        "command": "docker run --rm -v \"%cd%:/app\" aquasec/trivy:latest fs /app || docker run --rm -v \"${PWD}:/app\" aquasec/trivy fs /app",
+        "expect": "Second opinion on dependency/filesystem findings"
+      }
+    ]
+  }
+}

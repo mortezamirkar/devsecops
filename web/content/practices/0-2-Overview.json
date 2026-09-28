@@ -1,0 +1,50 @@
+{
+  "slug": "0-2-Overview",
+  "checklist": [
+    { "id": "c1", "text": "I understand the People / Process / Governance pillars." },
+    { "id": "c2", "text": "I can place SAST, SCA, and DAST in the process flow." },
+    { "id": "c3", "text": "I know maturity progression means improving over time, not boiling the ocean." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which pillar covers roles, champions, and training?",
+      "choices": ["People", "Process", "Governance", "Operate"],
+      "answer": 0,
+      "explain": "People focuses on culture, roles, and enablement."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Where do pipeline security controls like SAST and container scanning primarily live?",
+      "choices": ["Process", "People only", "License compliance only", "Bug bounty only"],
+      "answer": 0,
+      "explain": "Process covers design through operate security activities."
+    },
+    {
+      "id": "q3",
+      "type": "tf",
+      "prompt": "You should implement every Advanced maturity control on day one.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Start at Starter maturity and grow; progressive automation is intended."
+    }
+  ],
+  "lab": {
+    "title": "Self-assess pillar coverage",
+    "prereqs": ["Overview article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Score your org 1–5 for People, Process, and Governance.",
+        "expect": "Three numeric scores with a one-line note each"
+      },
+      {
+        "id": "s2",
+        "instruction": "Choose the lowest pillar and write one improvement for the next 30 days.",
+        "expect": "A concrete, time-boxed action"
+      }
+    ]
+  }
+}

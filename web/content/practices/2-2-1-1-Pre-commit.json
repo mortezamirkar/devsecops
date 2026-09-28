@@ -1,0 +1,54 @@
+{
+  "slug": "2-2-1-1-Pre-commit",
+  "checklist": [
+    { "id": "c1", "text": "I know what pre-commit hooks can catch before code reaches CI." },
+    { "id": "c2", "text": "I understand hooks should be fast and developer-friendly." },
+    { "id": "c3", "text": "I can name at least one secret-scanning and one linting hook." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Pre-commit controls are most valuable because they:",
+      "choices": [
+        "Give feedback before code is shared or built in CI",
+        "Replace production monitoring",
+        "Only run on release branches",
+        "Require a security team to approve every commit"
+      ],
+      "answer": 0,
+      "explain": "Shift-left starts on the developer workstation and local git hooks."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Slow or noisy pre-commit hooks often get disabled by developers.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Usability is part of security control design."
+    }
+  ],
+  "lab": {
+    "title": "Install a sample pre-commit config",
+    "prereqs": ["Python + pip, or Docker", "A sample git repo"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Install the pre-commit framework.",
+        "command": "pip install pre-commit",
+        "expect": "pre-commit command available"
+      },
+      {
+        "id": "s2",
+        "instruction": "Add a minimal .pre-commit-config.yaml with trailing-whitespace and a secrets hook (e.g. detect-private-key).",
+        "expect": "Config file committed or ready in a test repo"
+      },
+      {
+        "id": "s3",
+        "instruction": "Install hooks and run against all files.",
+        "command": "pre-commit install && pre-commit run --all-files",
+        "expect": "Hooks execute; failures are understandable"
+      }
+    ]
+  }
+}

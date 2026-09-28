@@ -1,0 +1,52 @@
+{
+  "slug": "2-3-5-Security-Gates",
+  "checklist": [
+    { "id": "c1", "text": "I know security gates enforce policy (e.g. fail build on critical issues)." },
+    { "id": "c2", "text": "I understand gates need severity thresholds and exceptions." },
+    { "id": "c3", "text": "I can relate gates to maturity: warn first, then block." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A sensible early gate policy is often:",
+      "choices": [
+        "Fail on new critical/high issues; warn on medium while teams adapt",
+        "Fail the build on every informational finding immediately",
+        "Never fail the build",
+        "Only gate after production incidents"
+      ],
+      "answer": 0,
+      "explain": "Progressive enforcement improves adoption without freezing delivery."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Security gates belong only in annual audits, not CI.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "CI/CD gates are how policy becomes continuous."
+    }
+  ],
+  "lab": {
+    "title": "Design a gate policy for one tool",
+    "prereqs": ["Notes from SAST/SCA/container labs"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick one scanner (SAST, SCA, or container) and define fail criteria (severity + new vs backlog).",
+        "expect": "Written gate rule in 3–5 lines"
+      },
+      {
+        "id": "s2",
+        "instruction": "Define an exception process (who approves, expiry, ticket link).",
+        "expect": "A lightweight exception workflow"
+      },
+      {
+        "id": "s3",
+        "instruction": "Sketch where the gate runs in your CI YAML (job name + fail condition).",
+        "expect": "Pseudo-pipeline step documented"
+      }
+    ]
+  }
+}

@@ -6,6 +6,17 @@ We try to draw a perspective of a secure DevOps pipeline during this project and
 
 The Ideal goal is **"detect security issues (by design or application vulnerability) as early as possible."**
 
+## Learning Lab
+
+A personal learning UI (guided path, quizzes, local labs, progress tracking) lives in `web/` + `api/`.
+
+```bash
+docker compose up --build
+# UI http://localhost:5173  ·  API http://localhost:3001
+```
+
+See [`web/README.md`](web/README.md). Uses `docker.arvancloud.ir` and the Liara npm mirror from `.npmrc`.
+
 ## Initial steps
 
 DevSecOps is all about putting security into DevOps. But to keep up with the pace of CI/CD, security has to be injected early into software writing and testing.

@@ -1,0 +1,53 @@
+{
+  "slug": "2-3-6-1-SBOM",
+  "checklist": [
+    { "id": "c1", "text": "I know an SBOM inventories components in an artifact." },
+    { "id": "c2", "text": "I can name common formats (CycloneDX, SPDX)." },
+    { "id": "c3", "text": "I understand SBOMs support vulnerability response and supply-chain assurance." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "An SBOM is best described as:",
+      "choices": [
+        "A bill of materials for software components",
+        "A penetration test report",
+        "A firewall rule set",
+        "A user password policy"
+      ],
+      "answer": 0,
+      "explain": "SBOM = Software Bill of Materials."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Generating an SBOM in CI helps answer 'are we affected by CVE-XXXX?' faster.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Inventory enables rapid impact analysis."
+    }
+  ],
+  "lab": {
+    "title": "Generate a CycloneDX SBOM",
+    "prereqs": ["Node project with package-lock.json, or Syft/Docker"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "In a Node project, generate an SBOM with the CycloneDX npm tool or Syft.",
+        "command": "npx @cyclonedx/cyclonedx-npm --output-file sbom.json || docker run --rm -v \"%cd%:/src\" anchore/syft:latest /src -o cyclonedx-json > sbom.json",
+        "expect": "sbom.json created"
+      },
+      {
+        "id": "s2",
+        "instruction": "Open the SBOM and find your direct dependencies listed.",
+        "expect": "You can point to component entries"
+      },
+      {
+        "id": "s3",
+        "instruction": "Decide where you would archive SBOMs per release (artifact store, release notes, etc.).",
+        "expect": "Storage location noted"
+      }
+    ]
+  }
+}

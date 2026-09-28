@@ -1,0 +1,65 @@
+{
+  "slug": "0-1-Intro",
+  "checklist": [
+    { "id": "c1", "text": "I can explain why DevSecOps shifts security earlier in the SDLC." },
+    { "id": "c2", "text": "I know the difference between securing the pipeline and securing with the pipeline." },
+    { "id": "c3", "text": "I can name at least three early controls (e.g. secrets, SCA, SAST)." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What is the ideal goal highlighted by this guideline?",
+      "choices": [
+        "Detect security issues as early as possible",
+        "Replace all security teams with automation",
+        "Only run pentests before go-live",
+        "Block every merge on any finding"
+      ],
+      "answer": 0,
+      "explain": "The guideline focuses on detecting design and application issues as early as possible."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "CI/CD tools can expand the attack surface and need their own security controls.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Automation systems are privileged entry points and must be hardened."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "A practical starting point for developers in DevSecOps is:",
+      "choices": [
+        "OWASP Proactive Controls",
+        "Only commercial CNAPP tools",
+        "Skipping threat modeling until production",
+        "Manual reviews with no automation"
+      ],
+      "answer": 0,
+      "explain": "OWASP Proactive Controls are recommended as a concrete developer starting set."
+    }
+  ],
+  "lab": {
+    "title": "Map your current pipeline",
+    "prereqs": ["Access to your CI/CD docs or repo"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List the stages of your delivery pipeline (e.g. commit, build, test, deploy).",
+        "expect": "A short ordered list of stages"
+      },
+      {
+        "id": "s2",
+        "instruction": "Mark which security checks already run in each stage (secrets, SCA, SAST, DAST, etc.).",
+        "expect": "Gaps are visible where stages have no security control"
+      },
+      {
+        "id": "s3",
+        "instruction": "Pick one gap you could close first with an open-source tool.",
+        "expect": "One prioritized next step"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "2-4-2-Dynamic-Application-Security-Testing",
+  "checklist": [
+    { "id": "c1", "text": "I know DAST tests a running application from the outside." },
+    { "id": "c2", "text": "I understand DAST complements SAST/SCA rather than replacing them." },
+    { "id": "c3", "text": "I know authenticated scans and staging environments improve coverage." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "DAST typically requires:",
+      "choices": [
+        "A running app endpoint to probe",
+        "Only the source code without execution",
+        "Only infrastructure Terraform files",
+        "Only mobile IPA/APK reverse engineering"
+      ],
+      "answer": 0,
+      "explain": "Dynamic testing exercises the live application."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Running aggressive DAST against production without approval is a good default.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Prefer staging; production scans need careful scoping and approval."
+    }
+  ],
+  "lab": {
+    "title": "Explore a safe DAST target",
+    "prereqs": ["Browser", "Optional: OWASP ZAP or a free online vulnerable demo you are authorized to test"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick an authorized practice target (e.g. local Juice Shop, or your own staging).",
+        "expect": "You confirm you have permission to test it"
+      },
+      {
+        "id": "s2",
+        "instruction": "Map the attack surface: login, forms, APIs, file uploads.",
+        "expect": "A short surface list"
+      },
+      {
+        "id": "s3",
+        "instruction": "If you have ZAP/Burp Community, run a light baseline scan and note one finding category.",
+        "command": "docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:3000 || echo \"Run ZAP UI baseline against your lab URL\"",
+        "expect": "At least one finding category understood (XSS, headers, etc.)"
+      }
+    ]
+  }
+}

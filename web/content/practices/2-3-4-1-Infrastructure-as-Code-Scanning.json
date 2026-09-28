@@ -1,0 +1,54 @@
+{
+  "slug": "2-3-4-1-Infrastructure-as-Code-Scanning",
+  "checklist": [
+    { "id": "c1", "text": "I know IaC scanning finds misconfigurations before cloud apply." },
+    { "id": "c2", "text": "I can name common IaC formats (Terraform, Helm, CloudFormation, K8s YAML)." },
+    { "id": "c3", "text": "I understand policy-as-code can encode org baselines." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "An open S3 bucket defined in Terraform is best caught by:",
+      "choices": [
+        "IaC scanning / policy checks in CI",
+        "Only mobile app pentests",
+        "Only SAST of Java code",
+        "Only email phishing simulations"
+      ],
+      "answer": 0,
+      "explain": "Misconfiguration in infrastructure code is an IaC security concern."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Checkov, tfsec, and Trivy config are examples of IaC-oriented scanners.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "These tools evaluate infrastructure definitions against security policies."
+    }
+  ],
+  "lab": {
+    "title": "Scan a Terraform snippet",
+    "prereqs": ["Docker", "A sample .tf file (create one if needed)"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Create a tiny Terraform file with an intentionally weak example (local lab only).",
+        "command": "mkdir iac-lab && printf 'resource \"aws_security_group\" \"bad\" {\ningress {\nfrom_port=22\nto_port=22\nprotocol=\"tcp\"\ncidr_blocks=[\"0.0.0.0/0\"]\n}\n}\n' > iac-lab/main.tf",
+        "expect": "Sample Terraform file exists"
+      },
+      {
+        "id": "s2",
+        "instruction": "Scan with Checkov or Trivy config.",
+        "command": "docker run --rm -v \"%cd%/iac-lab:/tf\" bridgecrew/checkov -d /tf || docker run --rm -v \"${PWD}/iac-lab:/tf\" bridgecrew/checkov -d /tf",
+        "expect": "Open SSH / 0.0.0.0/0 style finding reported"
+      },
+      {
+        "id": "s3",
+        "instruction": "Tighten the CIDR in the sample and re-scan.",
+        "expect": "Finding severity reduced or removed"
+      }
+    ]
+  }
+}
