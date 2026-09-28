@@ -1,0 +1,53 @@
+{
+  "slug": "2-4-4-API-Security",
+  "checklist": [
+    { "id": "c1", "text": "I know API risks include broken authZ, excessive data exposure, and injection." },
+    { "id": "c2", "text": "I can relate testing to OWASP API Security Top 10 themes." },
+    { "id": "c3", "text": "I understand schema validation, rate limits, and authZ checks are core controls." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Broken object level authorization (BOLA) means:",
+      "choices": [
+        "Users can access other users' objects by changing IDs",
+        "The API uses HTTP/2",
+        "JSON is pretty-printed",
+        "CDN caching is enabled"
+      ],
+      "answer": 0,
+      "explain": "BOLA/IDOR-style flaws are central API authorization failures."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Relying only on UI hiding is enough to secure an API.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "APIs must enforce authZ server-side regardless of UI."
+    }
+  ],
+  "lab": {
+    "title": "API authZ test sketch",
+    "prereqs": ["An API endpoint you can describe"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick one resource endpoint (e.g. GET /orders/{id}) and list roles that should access it.",
+        "expect": "Endpoint + allowed roles"
+      },
+      {
+        "id": "s2",
+        "instruction": "Write 3 negative test cases (wrong user, missing token, privilege escalation).",
+        "expect": "Three test cases"
+      },
+      {
+        "id": "s3",
+        "instruction": "Optional: run a contract/schema check or ZAP/API scan against a lab target you own.",
+        "command": "echo \"Use your API client or ZAP against an authorized lab API\"",
+        "expect": "Notes from a scan or manual checks"
+      }
+    ]
+  }
+}

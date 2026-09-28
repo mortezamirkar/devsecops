@@ -1,0 +1,65 @@
+{
+  "slug": "3-4-AI-Governance-and-Risk",
+  "checklist": [
+    { "id": "c1", "text": "I know AI governance covers coding assistants and AI features in products." },
+    { "id": "c2", "text": "I understand risks: data leakage, insecure output, model supply chain, abuse." },
+    { "id": "c3", "text": "I can define approved-tool policies and review expectations for AI-generated code." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A key AI coding-assistant risk is:",
+      "choices": [
+        "Sensitive data leaving the org via prompts",
+        "Faster unit test writing only",
+        "Better syntax highlighting only",
+        "Smaller Docker layers only"
+      ],
+      "answer": 0,
+      "explain": "Prompt/context leakage is a primary enterprise AI risk."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "AI-generated code should skip security review because models are always correct.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Treat AI output like untrusted contributor code."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "prompt": "Product AI features often need controls for:",
+      "choices": [
+        "Prompt injection, data egress, and unsafe tool use",
+        "Only CSS animations",
+        "Only package lockfile formatting",
+        "Only keyboard layouts"
+      ],
+      "answer": 0,
+      "explain": "LLM apps introduce new abuse and data-flow risks."
+    }
+  ],
+  "lab": {
+    "title": "Draft an AI use policy one-pager",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List approved vs prohibited AI tools/use cases for your team.",
+        "expect": "Allow/deny list"
+      },
+      {
+        "id": "s2",
+        "instruction": "Write 5 rules for prompts (no secrets, no customer PII, no prod credentials, etc.).",
+        "expect": "Five prompt rules"
+      },
+      {
+        "id": "s3",
+        "instruction": "Define review requirements for AI-assisted PRs and for customer-facing AI features.",
+        "expect": "Two review requirements"
+      }
+    ]
+  }
+}

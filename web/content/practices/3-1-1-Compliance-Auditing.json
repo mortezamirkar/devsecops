@@ -1,0 +1,52 @@
+{
+  "slug": "3-1-1-Compliance-Auditing",
+  "checklist": [
+    { "id": "c1", "text": "I know compliance auditing maps controls to obligations and collects evidence." },
+    { "id": "c2", "text": "I understand continuous evidence from pipelines beats annual screenshot hunts." },
+    { "id": "c3", "text": "I can separate \"compliant\" from \"secure\" while still using audits productively." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A DevSecOps-friendly compliance approach emphasizes:",
+      "choices": [
+        "Automated evidence from CI/CD and config as code",
+        "Only annual manual screenshots",
+        "Ignoring control ownership",
+        "Deleting audit logs early"
+      ],
+      "answer": 0,
+      "explain": "Pipeline and IaC evidence scales better than point-in-time hunts."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Passing an audit guarantees the system cannot be breached.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Compliance is necessary but not sufficient for security."
+    }
+  ],
+  "lab": {
+    "title": "Evidence mapping for one control",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick one control (e.g. \"vulnerabilities scanned before release\").",
+        "expect": "Named control"
+      },
+      {
+        "id": "s2",
+        "instruction": "List evidence artifacts (scan reports, gate logs, tickets) and where they live.",
+        "expect": "Evidence inventory"
+      },
+      {
+        "id": "s3",
+        "instruction": "Note who owns collection and how often evidence is refreshed.",
+        "expect": "Owner + cadence"
+      }
+    ]
+  }
+}

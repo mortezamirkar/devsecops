@@ -1,0 +1,52 @@
+{
+  "slug": "1-2-3-Security-culture-and-awareness",
+  "checklist": [
+    { "id": "c1", "text": "I understand culture turns policies into everyday habits." },
+    { "id": "c2", "text": "I know awareness should be continuous and role-relevant, not only annual phishing slides." },
+    { "id": "c3", "text": "I can name incentives that reinforce secure behavior (recognition, blameless learning)." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A healthy security culture usually includes:",
+      "choices": [
+        "Psychological safety to report issues early without blame",
+        "Punishing every false positive publicly",
+        "Hiding incidents from engineers",
+        "Banning all automation"
+      ],
+      "answer": 0,
+      "explain": "People report and fix faster when they are not punished for surfacing risk."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "One annual awareness training is usually enough for DevSecOps culture.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Culture needs ongoing reinforcement tied to real work and incidents."
+    }
+  ],
+  "lab": {
+    "title": "Culture pulse for your team",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Score your team 1–5 on: reporting safety, secure defaults, tool trust, leadership support.",
+        "expect": "Four scores with one-line notes"
+      },
+      {
+        "id": "s2",
+        "instruction": "Pick the lowest score and design one ritual (e.g. monthly threat share, secure PR shout-outs).",
+        "expect": "A concrete recurring practice"
+      },
+      {
+        "id": "s3",
+        "instruction": "Write the first agenda for that ritual (15–30 minutes).",
+        "expect": "Agenda with 3 agenda items"
+      }
+    ]
+  }
+}

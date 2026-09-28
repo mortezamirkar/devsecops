@@ -1,0 +1,65 @@
+{
+  "slug": "1-1-2-Roles-and-Responsibilities",
+  "checklist": [
+    { "id": "c1", "text": "I can describe security duties for developers, AppSec, and platform/DevSecOps roles." },
+    { "id": "c2", "text": "I understand shared responsibility is not the same as ambiguous ownership." },
+    { "id": "c3", "text": "I know security champions bridge team context and central AppSec." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Who typically owns CI template hardening and golden images (the paved road)?",
+      "choices": [
+        "DevSecOps / Platform engineers",
+        "Only marketing",
+        "Only end customers",
+        "Only legal without engineering"
+      ],
+      "answer": 0,
+      "explain": "Platform/DevSecOps builds the secure defaults product teams consume."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Developers' shift-left duties include:",
+      "choices": [
+        "Fixing findings on their code and participating in threat modeling",
+        "Only writing production firewall rules",
+        "Only managing the corporate SIEM",
+        "Ignoring AI-generated code"
+      ],
+      "answer": 0,
+      "explain": "Developers are the first line for application security in their features."
+    },
+    {
+      "id": "q3",
+      "type": "tf",
+      "prompt": "Ambiguity about who owns a security control is itself a risk.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Unclear ownership is where issues fall through the cracks."
+    }
+  ],
+  "lab": {
+    "title": "Build a mini RACI for one control",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick one control (e.g. SAST gate, secrets scanning, or vulnerability triage).",
+        "expect": "One named control"
+      },
+      {
+        "id": "s2",
+        "instruction": "Fill RACI for Developer, Champion, AppSec, Platform, and Product Owner.",
+        "expect": "Each role has R, A, C, or I (exactly one A)"
+      },
+      {
+        "id": "s3",
+        "instruction": "Note one current ambiguity in your org and how this RACI would resolve it.",
+        "expect": "A clear before/after ownership statement"
+      }
+    ]
+  }
+}

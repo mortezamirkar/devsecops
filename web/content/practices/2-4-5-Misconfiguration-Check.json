@@ -1,0 +1,52 @@
+{
+  "slug": "2-4-5-Misconfiguration-Check",
+  "checklist": [
+    { "id": "c1", "text": "I know misconfiguration checks catch insecure defaults in apps, clouds, and platforms." },
+    { "id": "c2", "text": "I understand this overlaps IaC scanning, CSPMs, and runtime config audits." },
+    { "id": "c3", "text": "I can name examples: open storage, debug endpoints, weak TLS, public admin panels." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Leaving debug mode enabled in production is primarily a:",
+      "choices": [
+        "Security misconfiguration",
+        "Harmless performance tweak",
+        "Required SLSA level",
+        "SAST false positive by definition"
+      ],
+      "answer": 0,
+      "explain": "Debug features often expose sensitive info and attack surface."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Misconfiguration checks should run before and after deploy.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Catch issues in IaC/build and verify live environments continuously."
+    }
+  ],
+  "lab": {
+    "title": "Config hygiene walkthrough",
+    "prereqs": ["Access to an app config or cloud console (read-only OK)"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List environment configs (dev/stage/prod) and note differences that affect security.",
+        "expect": "Environment comparison notes"
+      },
+      {
+        "id": "s2",
+        "instruction": "Check for common issues: public buckets, 0.0.0.0/0 admin, default credentials docs.",
+        "expect": "Findings or clean confirmation"
+      },
+      {
+        "id": "s3",
+        "instruction": "Propose automated checks (IaC policy, CSPM rule, or CI config test) for one issue.",
+        "expect": "One automation idea"
+      }
+    ]
+  }
+}

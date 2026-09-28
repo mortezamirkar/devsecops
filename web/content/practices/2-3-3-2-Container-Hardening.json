@@ -1,0 +1,53 @@
+{
+  "slug": "2-3-3-2-Container-Hardening",
+  "checklist": [
+    { "id": "c1", "text": "I know hardening reduces image attack surface beyond CVE scanning alone." },
+    { "id": "c2", "text": "I can name practices: non-root, minimal base, read-only FS, drop capabilities." },
+    { "id": "c3", "text": "I understand multi-stage builds help keep runtime images lean." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Running containers as root is generally:",
+      "choices": [
+        "A risk to avoid; prefer non-root users",
+        "Required for all apps",
+        "Safer than non-root",
+        "Irrelevant to security"
+      ],
+      "answer": 0,
+      "explain": "Non-root reduces impact of container breakout/misuse."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Distroless or minimal base images often shrink vulnerability surface.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Fewer packages usually means fewer CVEs and tools for attackers."
+    }
+  ],
+  "lab": {
+    "title": "Harden a sample Dockerfile",
+    "prereqs": ["Docker"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Create a sample Dockerfile that runs as a non-root USER and uses a slim/alpine/distroless-style base.",
+        "expect": "Dockerfile with USER directive"
+      },
+      {
+        "id": "s2",
+        "instruction": "Build the image and inspect the configured user.",
+        "command": "docker build -t harden-lab . && docker run --rm harden-lab id || docker run --rm harden-lab whoami",
+        "expect": "Non-root user shown"
+      },
+      {
+        "id": "s3",
+        "instruction": "List 3 more hardening controls you would add (read-only rootfs, no-new-privileges, drop CAP_NET_RAW, etc.).",
+        "expect": "Three additional controls noted"
+      }
+    ]
+  }
+}

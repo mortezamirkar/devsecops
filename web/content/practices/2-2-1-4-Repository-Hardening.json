@@ -1,0 +1,52 @@
+{
+  "slug": "2-2-1-4-Repository-Hardening",
+  "checklist": [
+    { "id": "c1", "text": "I know repos need branch protection, least-privilege access, and signed commits where appropriate." },
+    { "id": "c2", "text": "I understand CODEOWNERS and required reviews reduce risky merges." },
+    { "id": "c3", "text": "I can list hygiene items: no secrets, pinned Actions, disabled risky settings." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A core repository hardening control is:",
+      "choices": [
+        "Branch protection requiring reviews before merge to main",
+        "Giving everyone admin on every repo",
+        "Storing production secrets in the README",
+        "Allowing force-push to main for all users"
+      ],
+      "answer": 0,
+      "explain": "Protected main with reviews is foundational SCM hygiene."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Pinning GitHub Actions to full commit SHAs reduces supply-chain risk versus floating tags.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Mutable tags can change; digests/SHAs make pipelines more reproducible."
+    }
+  ],
+  "lab": {
+    "title": "Audit one repository's settings",
+    "prereqs": ["Admin or view access to a git host repo"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Check branch protection on default branch (reviews, status checks, no force push).",
+        "expect": "Notes on what is enabled vs missing"
+      },
+      {
+        "id": "s2",
+        "instruction": "Review who has admin/write and whether CODEOWNERS exists for critical paths.",
+        "expect": "Access + ownership notes"
+      },
+      {
+        "id": "s3",
+        "instruction": "List 3 hardening changes you would make next sprint.",
+        "expect": "Prioritized backlog of 3 items"
+      }
+    ]
+  }
+}

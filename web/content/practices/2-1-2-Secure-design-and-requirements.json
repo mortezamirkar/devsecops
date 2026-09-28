@@ -1,0 +1,52 @@
+{
+  "slug": "2-1-2-Secure-design-and-requirements",
+  "checklist": [
+    { "id": "c1", "text": "I know security requirements should be explicit, testable, and tied to risks." },
+    { "id": "c2", "text": "I understand secure design principles (least privilege, fail secure, defense in depth)." },
+    { "id": "c3", "text": "I can turn a threat into an acceptance criterion for a story." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A good security requirement is:",
+      "choices": [
+        "Specific and verifiable (e.g. sessions expire after 15 minutes idle)",
+        "Vague (\"be secure\")",
+        "Only implied by brand guidelines",
+        "Never linked to tests"
+      ],
+      "answer": 0,
+      "explain": "Testable requirements can be verified in design reviews and automation."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Least privilege means every component gets only the permissions it needs.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Limiting permissions reduces blast radius."
+    }
+  ],
+  "lab": {
+    "title": "Write security acceptance criteria",
+    "prereqs": ["One upcoming user story or feature"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick a feature and list assets and abuse cases (what could go wrong).",
+        "expect": "Assets + 3 abuse cases"
+      },
+      {
+        "id": "s2",
+        "instruction": "Write 3 security acceptance criteria in Given/When/Then or checkbox form.",
+        "expect": "Three testable criteria"
+      },
+      {
+        "id": "s3",
+        "instruction": "Mark which criteria can be automated vs need manual review.",
+        "expect": "Automation vs manual tags"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "2-2-2-IDE-and-AI-assisted-development",
+  "checklist": [
+    { "id": "c1", "text": "I know IDE security plugins give faster feedback than waiting for CI alone." },
+    { "id": "c2", "text": "I treat AI-generated code as untrusted until reviewed and tested." },
+    { "id": "c3", "text": "I understand AI tools may leak sensitive context if prompts include secrets." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "AI-assisted coding increases risk when developers:",
+      "choices": [
+        "Paste secrets into prompts or merge AI code without review",
+        "Only use linters",
+        "Write unit tests",
+        "Use branch protection"
+      ],
+      "answer": 0,
+      "explain": "Prompt leakage and unreviewed insecure suggestions are key AI coding risks."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Security IDE plugins can catch issues before pre-commit and CI.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Earlier feedback is a core shift-left benefit."
+    }
+  ],
+  "lab": {
+    "title": "Safe AI coding checklist",
+    "prereqs": ["IDE you use daily"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enable or identify one security/analysis plugin in your IDE.",
+        "expect": "Plugin name noted"
+      },
+      {
+        "id": "s2",
+        "instruction": "Write a personal rule: never paste secrets, prod data, or customer PII into AI prompts.",
+        "expect": "Written rule saved somewhere you will see it"
+      },
+      {
+        "id": "s3",
+        "instruction": "Review one AI-suggested snippet for authZ, injection, and secret handling before accepting.",
+        "expect": "Short review notes (pass/fail reasons)"
+      }
+    ]
+  }
+}

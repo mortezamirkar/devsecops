@@ -1,0 +1,52 @@
+{
+  "slug": "2-6-1-Deploy",
+  "checklist": [
+    { "id": "c1", "text": "I know secure deploy includes identity, secrets injection, network policy, and immutable artifacts." },
+    { "id": "c2", "text": "I understand progressive delivery (canary/blue-green) reduces blast radius." },
+    { "id": "c3", "text": "I can separate build-time and deploy-time privileges." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Deploying mutable \"latest\" tags without digest pinning is risky because:",
+      "choices": [
+        "The underlying image can change unexpectedly",
+        "It always improves security",
+        "DNS cannot resolve",
+        "Kubernetes forbids it always"
+      ],
+      "answer": 0,
+      "explain": "Floating tags undermine reproducibility and integrity."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Runtime secrets should be injected at deploy/runtime, not baked into images.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Baking secrets into images leaks them widely and hinders rotation."
+    }
+  ],
+  "lab": {
+    "title": "Deploy control review",
+    "prereqs": ["Deploy pipeline or Kubernetes/cloud deploy config"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Identify how the deploy authenticates to the environment (OIDC, keys, service account).",
+        "expect": "Auth method noted"
+      },
+      {
+        "id": "s2",
+        "instruction": "Check whether images are referenced by digest and whether signatures are verified.",
+        "expect": "Digest/signature status"
+      },
+      {
+        "id": "s3",
+        "instruction": "Define a rollback trigger (error rate, security regression) and owner.",
+        "expect": "Rollback criterion + owner"
+      }
+    ]
+  }
+}

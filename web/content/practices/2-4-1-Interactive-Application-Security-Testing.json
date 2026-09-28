@@ -1,0 +1,52 @@
+{
+  "slug": "2-4-1-Interactive-Application-Security-Testing",
+  "checklist": [
+    { "id": "c1", "text": "I know IAST instruments a running app to find vulnerabilities with execution context." },
+    { "id": "c2", "text": "I understand IAST sits between SAST (static) and DAST (external black-box)." },
+    { "id": "c3", "text": "I know IAST needs a running app and realistic traffic/tests to be useful." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "IAST typically requires:",
+      "choices": [
+        "An instrumented application exercised by tests or traffic",
+        "Only Terraform files",
+        "Only markdown docs",
+        "No running process at all"
+      ],
+      "answer": 0,
+      "explain": "IAST observes runtime behavior inside the app."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "IAST can often give better code-location context than pure DAST.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Instrumentation ties findings to code paths more precisely."
+    }
+  ],
+  "lab": {
+    "title": "Position IAST in your test strategy",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Compare SAST vs IAST vs DAST for one risk (e.g. SQLi) in a 3-row table.",
+        "expect": "Table with strengths/limits"
+      },
+      {
+        "id": "s2",
+        "instruction": "Decide where IAST would run (PR ephemeral env, nightly QA, staging).",
+        "expect": "Chosen environment + rationale"
+      },
+      {
+        "id": "s3",
+        "instruction": "List prerequisites (agent support for your language, test coverage, privacy).",
+        "expect": "Prerequisite checklist"
+      }
+    ]
+  }
+}

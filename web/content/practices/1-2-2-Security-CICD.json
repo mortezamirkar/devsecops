@@ -1,0 +1,52 @@
+{
+  "slug": "1-2-2-Security-CICD",
+  "checklist": [
+    { "id": "c1", "text": "I know CI/CD security training covers both using tools and securing the pipeline itself." },
+    { "id": "c2", "text": "I can explain why platform and AppSec engineers need shared pipeline security skills." },
+    { "id": "c3", "text": "I understand noisy tools without triage training get ignored." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Security CI/CD training should include:",
+      "choices": [
+        "How to interpret scanner results and how to harden the pipeline",
+        "Only how to disable failing jobs",
+        "Only frontend CSS theming",
+        "Only office badge access"
+      ],
+      "answer": 0,
+      "explain": "Teams need both consumption skills and pipeline self-defense."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "CI/CD systems expand attack surface and deserve their own security controls.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Pipelines are privileged automation and are high-value targets."
+    }
+  ],
+  "lab": {
+    "title": "CI/CD security skills gap check",
+    "prereqs": ["Access to your pipeline docs or YAML"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List security jobs in your CI (secrets, SCA, SAST, etc.) and who can interpret each.",
+        "expect": "Job list with owners"
+      },
+      {
+        "id": "s2",
+        "instruction": "Identify one training gap (e.g. triage playbook missing for SCA).",
+        "expect": "One named skill gap"
+      },
+      {
+        "id": "s3",
+        "instruction": "Draft a 1-page cheat sheet outline for that tool (severity meaning, ignore vs fix, escalate when).",
+        "expect": "Outline with 4–6 bullets"
+      }
+    ]
+  }
+}

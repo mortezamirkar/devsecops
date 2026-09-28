@@ -1,0 +1,60 @@
+{
+  "slug": "0-3-Frameworks-and-Standards",
+  "checklist": [
+    { "id": "c1", "text": "I can explain how NIST SSDF, SAMM, DSOMM, and SLSA play different roles." },
+    { "id": "c2", "text": "I know SSDF is outcome-focused (what) while DSOMM is pipeline-activity focused (how)." },
+    { "id": "c3", "text": "I can map at least one guideline topic to a framework practice." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which framework is primarily used to assess and improve software security maturity across business functions?",
+      "choices": ["OWASP SAMM", "Only TLS certificate pinning", "Only npm audit", "Only firewall rules"],
+      "answer": 0,
+      "explain": "SAMM measures maturity across Governance, Design, Implementation, Verification, and Operations."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "SLSA is mainly about:",
+      "choices": [
+        "Supply-chain integrity and verifiable build provenance",
+        "Only end-user password complexity",
+        "Only browser XSS filters",
+        "Only office phishing simulations"
+      ],
+      "answer": 0,
+      "explain": "SLSA grades build integrity and provenance guarantees."
+    },
+    {
+      "id": "q3",
+      "type": "tf",
+      "prompt": "DSOMM helps pick concrete CI/CD security activities and maturity levels.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "DSOMM zooms into technical pipeline activities with leveled adoption guidance."
+    }
+  ],
+  "lab": {
+    "title": "Map your program to frameworks",
+    "prereqs": ["Frameworks article read", "Rough knowledge of your current controls"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "List 5 security activities you already do (e.g. SAST in CI, secrets scanning).",
+        "expect": "A short inventory of current controls"
+      },
+      {
+        "id": "s2",
+        "instruction": "Tag each activity with SSDF (PO/PS/PW/RV), SAMM function, and/or SLSA level if relevant.",
+        "expect": "Each item has at least one framework tag"
+      },
+      {
+        "id": "s3",
+        "instruction": "Pick one gap (something frameworks expect that you lack) and write a 30-day action.",
+        "expect": "One prioritized improvement"
+      }
+    ]
+  }
+}

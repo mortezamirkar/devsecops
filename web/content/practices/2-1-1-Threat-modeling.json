@@ -1,0 +1,65 @@
+{
+  "slug": "2-1-1-Threat-modeling",
+  "checklist": [
+    { "id": "c1", "text": "I know threat modeling identifies threats and mitigations before/while designing." },
+    { "id": "c2", "text": "I can name at least one method (STRIDE, attack trees, data-flow diagrams)." },
+    { "id": "c3", "text": "I understand lightweight continuous modeling beats one huge never-updated document." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Threat modeling is most valuable when done:",
+      "choices": [
+        "Early in design and updated as architecture changes",
+        "Only after a production breach",
+        "Only by vendors with no engineers present",
+        "Only as a PDF nobody reads"
+      ],
+      "answer": 0,
+      "explain": "Early and living threat models drive better design decisions."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "STRIDE is commonly used to:",
+      "choices": [
+        "Categorize threats (spoofing, tampering, repudiation, info disclosure, DoS, elevation)",
+        "Measure CPU temperature",
+        "Sign container images",
+        "Replace all unit tests"
+      ],
+      "answer": 0,
+      "explain": "STRIDE is a threat categorization mnemonic."
+    },
+    {
+      "id": "q3",
+      "type": "tf",
+      "prompt": "A data-flow diagram helps spot trust boundaries where controls are needed.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "DFDs make trust boundaries and entry points explicit."
+    }
+  ],
+  "lab": {
+    "title": "Mini threat model for one feature",
+    "prereqs": ["A feature or service you know"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Sketch a simple data-flow: actors, processes, data stores, and trust boundaries.",
+        "expect": "A rough DFD (paper or whiteboard photo is fine)"
+      },
+      {
+        "id": "s2",
+        "instruction": "List 5 threats using STRIDE across those boundaries.",
+        "expect": "Five named threats"
+      },
+      {
+        "id": "s3",
+        "instruction": "For each threat, note an existing or needed mitigation.",
+        "expect": "Mitigation mapped per threat"
+      }
+    ]
+  }
+}

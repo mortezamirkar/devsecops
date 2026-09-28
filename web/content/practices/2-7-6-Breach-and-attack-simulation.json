@@ -1,0 +1,52 @@
+{
+  "slug": "2-7-6-Breach-and-attack-simulation",
+  "checklist": [
+    { "id": "c1", "text": "I know BAS continuously validates whether detections and controls work." },
+    { "id": "c2", "text": "I understand BAS complements pentests and purple-team exercises." },
+    { "id": "c3", "text": "I can use BAS results to tune alerts and close control gaps." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Breach and attack simulation is best described as:",
+      "choices": [
+        "Automated tests that emulate attacker techniques to validate defenses",
+        "Only rewriting documentation",
+        "Only rotating office chairs",
+        "Only increasing log retention blindly"
+      ],
+      "answer": 0,
+      "explain": "BAS safely exercises controls and detections on a schedule."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "If BAS shows a technique is not detected, the next step is often to improve telemetry or rules.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Failed simulations drive concrete detection engineering work."
+    }
+  ],
+  "lab": {
+    "title": "Pick three techniques to validate",
+    "prereqs": ["Article read", "Optional ATT&CK familiarity"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Choose 3 ATT&CK-style techniques relevant to your stack (e.g. credential dump, ingress tool transfer).",
+        "expect": "Three techniques listed"
+      },
+      {
+        "id": "s2",
+        "instruction": "For each, note expected detection source (EDR, SIEM, cloud audit).",
+        "expect": "Detection mapping"
+      },
+      {
+        "id": "s3",
+        "instruction": "Define pass/fail criteria and who owns fixing a fail.",
+        "expect": "Criteria + owners"
+      }
+    ]
+  }
+}

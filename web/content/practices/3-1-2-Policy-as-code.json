@@ -1,0 +1,52 @@
+{
+  "slug": "3-1-2-Policy-as-code",
+  "checklist": [
+    { "id": "c1", "text": "I know policy-as-code encodes rules that tools can evaluate automatically." },
+    { "id": "c2", "text": "I can name examples: OPA/Gatekeeper, Checkov policies, CI admission rules." },
+    { "id": "c3", "text": "I understand policies should start in warn mode before hard fail." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Policy-as-code helps because:",
+      "choices": [
+        "Rules are versioned, testable, and enforceable in pipelines",
+        "Policies only exist in slide decks",
+        "Humans never need reviews",
+        "It replaces all product requirements"
+      ],
+      "answer": 0,
+      "explain": "Codified policies can be reviewed like software and applied consistently."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "OPA is commonly used to evaluate authorization/admission policies as code.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Open Policy Agent is a widely used policy engine."
+    }
+  ],
+  "lab": {
+    "title": "Write one enforceable policy",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "State a policy in plain language (e.g. \"containers must not run as root\").",
+        "expect": "One policy sentence"
+      },
+      {
+        "id": "s2",
+        "instruction": "Identify the enforcement point (CI, admission controller, SCA gate).",
+        "expect": "Enforcement location"
+      },
+      {
+        "id": "s3",
+        "instruction": "Optional: sketch Rego/Checkov-style pseudocode for the rule.",
+        "expect": "Pseudocode or tool rule outline"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "3-2-Data-protection",
+  "checklist": [
+    { "id": "c1", "text": "I know data protection covers classification, encryption, access, retention, and privacy." },
+    { "id": "c2", "text": "I understand encryption in transit and at rest are necessary but not sufficient alone." },
+    { "id": "c3", "text": "I can minimize sensitive data in logs, analytics, and non-prod environments." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "A practical data-protection control in CI/CD is:",
+      "choices": [
+        "Keep production PII out of lower environments and logs",
+        "Copy full prod DBs to every laptop",
+        "Disable TLS to simplify debugging",
+        "Share encryption keys in chat"
+      ],
+      "answer": 0,
+      "explain": "Data minimization and environment separation reduce exposure."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Data classification helps decide which controls apply to which datasets.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Classification drives handling requirements."
+    }
+  ],
+  "lab": {
+    "title": "Classify and protect one dataset",
+    "prereqs": ["Article read"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Pick one data store and classify it (public / internal / confidential / restricted).",
+        "expect": "Classification label"
+      },
+      {
+        "id": "s2",
+        "instruction": "List where it flows (apps, logs, backups, analytics) and who can access it.",
+        "expect": "Flow + access notes"
+      },
+      {
+        "id": "s3",
+        "instruction": "Propose 3 controls (encryption, masking, retention, DLP, access review).",
+        "expect": "Three controls with owners"
+      }
+    ]
+  }
+}
