@@ -50,11 +50,17 @@ export function LearnPage() {
                       : slug === currentSlug
                         ? "Current"
                         : "Todo";
+                const pillClass =
+                  status === "practiced"
+                    ? "status-pill done"
+                    : slug === currentSlug
+                      ? "status-pill current"
+                      : "status-pill";
                 return (
                   <li key={slug} className={cls}>
                     <Link to={`/article/${slug}`}>
                       <span>{titles[slug] || slug.replace(/-/g, " ")}</span>
-                      <span className="meta">{label}</span>
+                      <span className={`meta ${pillClass}`}>{label}</span>
                     </Link>
                   </li>
                 );
