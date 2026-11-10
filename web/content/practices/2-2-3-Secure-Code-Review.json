@@ -1,0 +1,41 @@
+{
+  "slug": "2-2-3-Secure-Code-Review",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I know how to use security-focused PR checklists."
+    },
+    {
+      "id": "c2",
+      "text": "I can configure CODEOWNERS for auth and crypto paths."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Why should CODEOWNERS be configured for security-sensitive directories?",
+      "choices": [
+        "To require security-aware peer approval before changes merge",
+        "To hide code from junior developers",
+        "To speed up builds",
+        "To disable git history"
+      ],
+      "answer": 0,
+      "explain": "CODEOWNERS ensures critical paths (auth, crypto, CI workflows) require designated expert review."
+    }
+  ],
+  "lab": {
+    "title": "Set up Security CODEOWNERS",
+    "prereqs": [
+      "Repository write access"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Create a .github/CODEOWNERS file assigning security paths to your AppSec team.",
+        "expect": "Valid CODEOWNERS committed"
+      }
+    ]
+  }
+}

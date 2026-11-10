@@ -1,0 +1,41 @@
+{
+  "slug": "2-3-2-2-Dependency-Management-and-Cooldown-Policies",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I know how dependency cooldown policies mitigate zero-day supply chain attacks."
+    },
+    {
+      "id": "c2",
+      "text": "I can configure automated lockfile updates via Renovate or Dependabot."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What is the purpose of a 7-day dependency cooldown policy?",
+      "choices": [
+        "To allow community detection of malicious packages before pulling them into production builds",
+        "To save network bandwidth",
+        "To comply with weekend work hours",
+        "To delay software launches intentionally"
+      ],
+      "answer": 0,
+      "explain": "Malicious npm/PyPI packages are typically caught and revoked within 48 to 72 hours of publication."
+    }
+  ],
+  "lab": {
+    "title": "Configure Dependency Cooldown in Renovate",
+    "prereqs": [
+      "Renovate config file"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Add minimumReleaseAge: 7 days to renovate.json to prevent immediate ingestion of newly published versions.",
+        "expect": "Cooldown rule configured"
+      }
+    ]
+  }
+}

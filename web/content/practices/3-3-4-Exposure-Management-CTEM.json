@@ -1,0 +1,41 @@
+{
+  "slug": "3-3-4-Exposure-Management-CTEM",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I understand Gartner Continuous Threat Exposure Management (CTEM) cycles."
+    },
+    {
+      "id": "c2",
+      "text": "I can correlate external attack surface data with internal pipeline vulnerability backlogs."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What distinguishes CTEM from traditional vulnerability management?",
+      "choices": [
+        "Continuous prioritization based on exploitability, asset value, and threat intelligence",
+        "Scanning only once per year",
+        "Ignoring web applications entirely",
+        "Storing reports in unsearchable PDFs"
+      ],
+      "answer": 0,
+      "explain": "CTEM continuously discovers, validates, and prioritizes exposures according to actual attacker exploitability."
+    }
+  ],
+  "lab": {
+    "title": "Build an Exposure Prioritization Matrix",
+    "prereqs": [
+      "List of open vulnerabilities"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Prioritize open findings using EPSS (Exploit Prediction Scoring System) and CISA KEV data.",
+        "expect": "Prioritized remediation queue"
+      }
+    ]
+  }
+}

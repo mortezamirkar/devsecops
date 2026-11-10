@@ -3,7 +3,12 @@
     {
       "id": "intro",
       "title": "Intro",
-      "slugs": ["0-1-Intro", "0-2-Overview", "0-3-Frameworks-and-Standards"]
+      "slugs": [
+        "0-1-Intro",
+        "0-2-Overview",
+        "0-3-Frameworks-and-Standards",
+        "0-4-Regulatory-Mapping-CRA-NIS2-SSDF"
+      ]
     },
     {
       "id": "people",
@@ -11,6 +16,7 @@
       "slugs": [
         "1-1-1-Security-champions",
         "1-1-2-Roles-and-Responsibilities",
+        "1-1-3-Security-champions-playbook-templates",
         "1-2-1-Secure-coding",
         "1-2-2-Security-CICD",
         "1-2-3-Security-culture-and-awareness"
@@ -26,22 +32,30 @@
         "2-2-1-2-Secrets-Management",
         "2-2-1-3-Linting-code",
         "2-2-1-4-Repository-Hardening",
-        "2-2-2-IDE-and-AI-assisted-development"
+        "2-2-2-IDE-and-AI-assisted-development",
+        "2-2-3-Secure-Code-Review",
+        "2-2-4-Developer-Workstation-and-Dev-Container-Security",
+        "2-2-5-AI-Agent-and-MCP-Security",
+        "2-2-6-AI-DevSecOps-Lifecycle"
       ]
     },
     {
       "id": "build",
-      "title": "Build",
+      "title": "Build & Supply Chain",
       "slugs": [
         "2-3-1-1-Static-Application-Security-Testing",
         "2-3-2-1-Software-Composition-Analysis",
+        "2-3-2-2-Dependency-Management-and-Cooldown-Policies",
         "2-3-3-1-Container-Scanning",
         "2-3-3-2-Container-Hardening",
         "2-3-4-1-Infrastructure-as-Code-Scanning",
         "2-3-5-Security-Gates",
         "2-3-6-1-SBOM",
         "2-3-6-2-Artifact-Signing-and-Provenance",
-        "2-3-6-3-CICD-Pipeline-Security"
+        "2-3-6-3-CICD-Pipeline-Security",
+        "2-3-6-4-OWASP-Top-10-CICD-Security-Risks",
+        "2-3-6-5-SLSA-Framework",
+        "2-3-6-6-OpenSSF-Scorecard-and-Automated-Gates"
       ]
     },
     {
@@ -53,33 +67,42 @@
         "2-4-3-Mobile-Application-Security-Test",
         "2-4-4-API-Security",
         "2-4-5-Misconfiguration-Check",
+        "2-4-6-AI-LLM-Application-Security-Testing",
         "2-5-1-Release",
-        "2-6-1-Deploy"
+        "2-6-1-Deploy",
+        "2-6-2-Secrets-in-Kubernetes-and-GitOps"
       ]
     },
     {
       "id": "operate",
-      "title": "Operate",
+      "title": "Operate & Defend",
       "slugs": [
         "2-7-1-Cloud-Native-Security",
         "2-7-2-Logging-and-Monitoring",
         "2-7-3-Pentest",
         "2-7-4-Vulnerability-Management",
         "2-7-5-VDP-and-Bug-bounty",
-        "2-7-6-Breach-and-attack-simulation"
+        "2-7-6-Breach-and-attack-simulation",
+        "2-7-7-Kubernetes-Runtime-Policy-Enforcement",
+        "2-7-8-WAF-WAAP-and-RASP",
+        "2-7-9-Serverless-and-PaaS-Runtime-Security",
+        "2-7-10-Incident-Response-and-Detection-Engineering"
       ]
     },
     {
       "id": "governance",
-      "title": "Governance",
+      "title": "Governance & Maturity",
       "slugs": [
         "3-1-1-Compliance-Auditing",
         "3-1-2-Policy-as-code",
         "3-1-3-Security-benchmarking",
+        "3-1-4-NIST-SSDF-Alignment",
         "3-2-Data-protection",
         "3-3-1-Tracking-maturities",
         "3-3-2-Central-vulnerability-management-dashboard",
         "3-3-3-ASPM",
+        "3-3-4-Exposure-Management-CTEM",
+        "3-3-5-OWASP-DSOMM",
         "3-4-AI-Governance-and-Risk"
       ]
     }

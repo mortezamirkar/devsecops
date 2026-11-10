@@ -1,0 +1,50 @@
+{
+  "slug": "0-4-Regulatory-Mapping-CRA-NIS2-SSDF",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I understand the reporting deadlines under CRA Article 14 (24h early warning, 72h notification)."
+    },
+    {
+      "id": "c2",
+      "text": "I know how to map pipeline evidence (SBOM, scan reports) to CRA and NIS2 requirements."
+    },
+    {
+      "id": "c3",
+      "text": "I can index evidence by pipeline control rather than maintaining duplicate compliance paperwork."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Under the EU Cyber Resilience Act (CRA Article 14), what is the deadline for submitting an early warning of an actively exploited vulnerability?",
+      "choices": [
+        "Within 24 hours of becoming aware",
+        "Within 30 business days",
+        "Within 6 months",
+        "Only during annual renewals"
+      ],
+      "answer": 0,
+      "explain": "CRA Article 14 mandates an early warning within 24 hours, followed by a detailed vulnerability notification within 72 hours."
+    }
+  ],
+  "lab": {
+    "title": "Regulatory Control Mapping",
+    "prereqs": [
+      "Knowledge of product deployment targets"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Identify whether your software is subject to CRA, NIS2, or US EO 14028.",
+        "expect": "Applicable regulations identified"
+      },
+      {
+        "id": "s2",
+        "instruction": "Map your SBOM generator and vulnerability intake process to CRA Annex I points.",
+        "expect": "Mapped control table"
+      }
+    ]
+  }
+}

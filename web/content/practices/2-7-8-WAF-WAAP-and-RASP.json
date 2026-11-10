@@ -1,0 +1,41 @@
+{
+  "slug": "2-7-8-WAF-WAAP-and-RASP",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I understand the difference between edge WAF, cloud WAAP, and in-app RASP."
+    },
+    {
+      "id": "c2",
+      "text": "I can tune WAF rulesets to minimize false positives without sacrificing protection."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What technology embeds security sensors directly inside application runtime memory to detect attacks?",
+      "choices": [
+        "Runtime Application Self-Protection (RASP)",
+        "Network Firewall",
+        "DNS Resolver",
+        "Static Linter"
+      ],
+      "answer": 0,
+      "explain": "RASP instruments the application runtime to detect and block exploits from within the execution context."
+    }
+  ],
+  "lab": {
+    "title": "Evaluate WAAP Policy",
+    "prereqs": [
+      "WAF or reverse proxy configuration"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Inspect WAF rate-limiting and OWASP Core Rule Set (CRS) blockage logs.",
+        "expect": "Active protection verified"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "2-7-10-Incident-Response-and-Detection-Engineering",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I can write detection-as-code rules using Sigma or Falco."
+    },
+    {
+      "id": "c2",
+      "text": "I understand the steps of a blameless post-mortem and root-cause analysis."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What open standard allows security teams to write detection rules once and convert them for any SIEM?",
+      "choices": [
+        "Sigma",
+        "JSON Schema",
+        "HTML5",
+        "POSIX"
+      ],
+      "answer": 0,
+      "explain": "Sigma is the generic open signature format for SIEM detection-as-code."
+    }
+  ],
+  "lab": {
+    "title": "Deploy a Falco Runtime Rule",
+    "prereqs": [
+      "Falco or container runtime"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Write a rule alerting on interactive shells spawned inside production containers.",
+        "expect": "Triggered alert on terminal launch"
+      }
+    ]
+  }
+}

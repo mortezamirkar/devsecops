@@ -1,0 +1,41 @@
+{
+  "slug": "2-4-6-AI-LLM-Application-Security-Testing",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I understand OWASP Top 10 for LLM vulnerabilities (Prompt Injection, Sensitive Info Disclosure)."
+    },
+    {
+      "id": "c2",
+      "text": "I can run automated red teaming using promptfoo or Garak in CI."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which tool provides automated red-teaming and prompt injection vulnerability scans for LLM applications in CI/CD?",
+      "choices": [
+        "promptfoo",
+        "Valgrind",
+        "tcpdump",
+        "Grep"
+      ],
+      "answer": 0,
+      "explain": "promptfoo and Garak are purpose-built security scanners for LLM applications and prompt testing."
+    }
+  ],
+  "lab": {
+    "title": "Run a Prompt Injection Evaluation",
+    "prereqs": [
+      "promptfoo CLI"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Define 5 prompt injection test cases in promptfooconfig.yaml and execute automated evaluation.",
+        "expect": "Passing evaluation report"
+      }
+    ]
+  }
+}

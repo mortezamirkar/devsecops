@@ -2,11 +2,14 @@ import cors from "cors";
 import express from "express";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const PORT = Number(process.env.PORT || 3001);
-const DATA_DIR = process.env.DATA_DIR || "/data";
+const DATA_DIR = process.env.DATA_DIR || path.resolve(__dirname, "../data");
 const CONTENT_DIR =
-  process.env.CONTENT_DIR || path.resolve(process.cwd(), "../current-version");
+  process.env.CONTENT_DIR || path.resolve(__dirname, "../../current-version");
 const PROGRESS_FILE = path.join(DATA_DIR, "progress.json");
 
 const emptyProgress = () => ({ articles: {} });

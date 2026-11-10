@@ -1,0 +1,41 @@
+{
+  "slug": "2-2-4-Developer-Workstation-and-Dev-Container-Security",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I know how dev containers isolate untrusted repo dependencies."
+    },
+    {
+      "id": "c2",
+      "text": "I can enforce endpoint hygiene on developer laptops."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "How do Dev Containers mitigate workstation supply chain risks?",
+      "choices": [
+        "By running development environments in sandboxed, reproducible containers",
+        "By disabling all internet access permanently",
+        "By removing git from the machine",
+        "By encrypting monitor screens"
+      ],
+      "answer": 0,
+      "explain": "Dev containers ensure dependencies and build scripts execute in isolated containers rather than directly on the developer host OS."
+    }
+  ],
+  "lab": {
+    "title": "Create a Hardened Dev Container",
+    "prereqs": [
+      "Docker and VS Code installed"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Create a .devcontainer/devcontainer.json running as a non-root user.",
+        "expect": "Sandboxed dev environment"
+      }
+    ]
+  }
+}

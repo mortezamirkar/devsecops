@@ -1,0 +1,52 @@
+{
+  "slug": "2-3-6-6-OpenSSF-Scorecard-and-Automated-Gates",
+  "checklist": [
+    { "id": "c1", "text": "I understand the primary checks performed by OpenSSF Scorecard (Branch-Protection, Pinned-Dependencies, SAST, Token-Permissions)." },
+    { "id": "c2", "text": "I know how to export Scorecard results to SARIF and view them in GitHub Code Scanning." },
+    { "id": "c3", "text": "I can implement an automated CI gate that enforces a minimum score threshold." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What score scale does OpenSSF Scorecard use to evaluate a repository's supply chain security posture?",
+      "choices": [
+        "0.0 to 10.0",
+        "A to F letter grades",
+        "Pass or Fail only",
+        "1 to 100 percentage"
+      ],
+      "answer": 0,
+      "explain": "Scorecard calculates a weighted score from 0.0 to 10.0 based on 18+ automated criteria."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "OpenSSF Scorecard can be configured as a blocking CI gate to fail builds if a pull request drops the score below a baseline threshold.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Scorecard CLI outputs machine-readable JSON that pipelines can parse with jq to enforce blocking thresholds."
+    }
+  ],
+  "lab": {
+    "title": "Evaluate Repository with OpenSSF Scorecard",
+    "prereqs": ["GitHub repository URL or local Scorecard CLI"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Run Scorecard CLI against a repository: 'scorecard --repo=github.com/myorg/myrepo --format=json > scorecard.json'.",
+        "expect": "JSON export of 18+ security checks"
+      },
+      {
+        "id": "s2",
+        "instruction": "Inspect the failing checks with score < 5. Identify the top 2 actionable remediations (e.g. branch protection or token permissions).",
+        "expect": "Remediation backlog items identified"
+      },
+      {
+        "id": "s3",
+        "instruction": "Configure the official Scorecard GitHub Action to run weekly and upload SARIF to GitHub Security.",
+        "expect": "Active Scorecard workflow in .github/workflows/scorecard.yml"
+      }
+    ]
+  }
+}

@@ -15,6 +15,7 @@ site/
 api/data/
 web/dist/
 *.log
+*.tsbuildinfo
 
 # Local Cursor skills / caches (large; reinstall via ui-ux-pro-max)
 .cursor/

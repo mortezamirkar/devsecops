@@ -1,0 +1,52 @@
+{
+  "slug": "3-3-5-OWASP-DSOMM",
+  "checklist": [
+    { "id": "c1", "text": "I understand the four core dimensions of DSOMM: Static Depth, Dynamic Depth, Infrastructure, and Culture." },
+    { "id": "c2", "text": "I can differentiate between DSOMM Level 1 (Basic) and Level 4 (Advanced)." },
+    { "id": "c3", "text": "I know how to conduct a strict evidence-based assessment without inflating scores." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "How does OWASP DSOMM differ fundamentally from OWASP SAMM?",
+      "choices": [
+        "DSOMM focuses on concrete, technical pipeline activities and execution depth, while SAMM focuses on high-level business functions.",
+        "DSOMM is only for mobile applications, while SAMM is for mainframes.",
+        "SAMM has been deprecated in favor of ISO 9001.",
+        "There is no difference; they are duplicate frameworks."
+      ],
+      "answer": 0,
+      "explain": "SAMM sets strategic organizational direction, while DSOMM guides day-to-day technical pipeline adoption."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "In DSOMM, having an enterprise license for a commercial scanner automatically elevates a team to Level 4 maturity.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Maturity is measured by actual operational usage, developer adoption, and blocking gates, not tool licenses."
+    }
+  ],
+  "lab": {
+    "title": "Perform a DSOMM Matrix Evaluation",
+    "prereqs": ["Knowledge of your current CI/CD tools and policies"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Score your team's Static Depth across Secrets Scanning, SAST, and SCA from 0.0 to 4.0 based on verified artifacts.",
+        "expect": "Static Depth sub-scores recorded"
+      },
+      {
+        "id": "s2",
+        "instruction": "Score Infrastructure Depth across Containers, IaC, and Kubernetes admission control.",
+        "expect": "Infrastructure sub-scores recorded"
+      },
+      {
+        "id": "s3",
+        "instruction": "Identify the dimension with the largest maturity gap and outline a 90-day engineering objective to increase its score by 1 level.",
+        "expect": "Targeted quarterly improvement epic"
+      }
+    ]
+  }
+}

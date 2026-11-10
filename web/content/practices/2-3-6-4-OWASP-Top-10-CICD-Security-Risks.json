@@ -1,0 +1,65 @@
+{
+  "slug": "2-3-6-4-OWASP-Top-10-CICD-Security-Risks",
+  "checklist": [
+    { "id": "c1", "text": "I can identify the primary risks in the OWASP Top 10 CI/CD taxonomy (PPE, Flow Control, IAM, PBAC)." },
+    { "id": "c2", "text": "I understand the danger of pull_request_target checking out untrusted fork code with repository secrets." },
+    { "id": "c3", "text": "I know how to enforce immutable commit SHA pinning and egress controls on CI runners." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What vulnerability occurs when an untrusted pull request modifies build scripts that execute in a privileged CI runner context?",
+      "choices": [
+        "Poisoned Pipeline Execution (PPE)",
+        "Cross-Site Request Forgery (CSRF)",
+        "DNS Cache Poisoning",
+        "Memory Buffer Overflow"
+      ],
+      "answer": 0,
+      "explain": "Poisoned Pipeline Execution (CICD-SEC-4) occurs when untrusted code or PR parameters execute arbitrary commands inside trusted build runners."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "Which practice effectively eliminates long-lived cloud credentials from being stored in CI secrets?",
+      "choices": [
+        "OpenID Connect (OIDC) Workload Identity Federation",
+        "Storing base64-encoded AWS root keys in repository variables",
+        "Sharing a single deploy key across all repositories",
+        "Printing secrets into stdout logs for verification"
+      ],
+      "answer": 0,
+      "explain": "OIDC workload identity exchanges ephemeral, short-lived tokens for cloud permissions without storing long-lived keys (CICD-SEC-2 & CICD-SEC-6)."
+    },
+    {
+      "id": "q3",
+      "type": "tf",
+      "prompt": "Pinning GitHub Actions to tags like '@v3' guarantees that the action code will never change unexpectedly.",
+      "choices": ["True", "False"],
+      "answer": 1,
+      "explain": "Tags in Git are mutable and can be quietly moved to point to malicious commits. Only 40-character commit SHAs provide immutable integrity."
+    }
+  ],
+  "lab": {
+    "title": "Audit a CI/CD Pipeline for OWASP Top 10 Risks",
+    "prereqs": ["A GitHub Actions workflow (.github/workflows/*.yml) or GitLab CI file"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Inspect your workflow files for default permissions. Does the workflow define an explicit top-level 'permissions: {}' or does it inherit full write tokens?",
+        "expect": "Identification of workflow token permission boundaries"
+      },
+      {
+        "id": "s2",
+        "instruction": "Check all third-party actions or plugins. Are they pinned to full 40-character commit SHAs or mutable tags?",
+        "expect": "List of mutable vs immutable action references"
+      },
+      {
+        "id": "s3",
+        "instruction": "Scan the workflow definitions with zizmor or semgrep-rules for CI to detect PPE patterns and script injection vectors.",
+        "expect": "Automated security linter report for CI workflows"
+      }
+    ]
+  }
+}

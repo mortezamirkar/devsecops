@@ -1,0 +1,52 @@
+{
+  "slug": "3-1-4-NIST-SSDF-Alignment",
+  "checklist": [
+    { "id": "c1", "text": "I can identify the four NIST SSDF practice groups: PO, PS, PW, and RV." },
+    { "id": "c2", "text": "I can map CI/CD controls (SAST, SCA, SBOM, Signing) to corresponding SSDF tasks." },
+    { "id": "c3", "text": "I know how to produce an automated cryptographic compliance evidence bundle in CI." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which NIST SSDF practice group governs threat modeling, static analysis, dynamic testing, and secure design?",
+      "choices": [
+        "PW: Produce Well-Secured Software",
+        "PO: Prepare the Organization",
+        "PS: Protect the Software",
+        "RV: Respond to Vulnerabilities"
+      ],
+      "answer": 0,
+      "explain": "PW (Produce Well-Secured Software) contains practices PW.1 through PW.9, covering design, testing, review, and compiler hardening."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "US Executive Order 14028 requires federal software suppliers to formally attest compliance with NIST SSDF practices.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Executive Order 14028 and OMB M-22-18 explicitly mandate SSDF self-attestation via the CISA Common Form."
+    }
+  ],
+  "lab": {
+    "title": "Map Pipeline Controls to NIST SSDF Tasks",
+    "prereqs": ["NIST SSDF Mapping Matrix article"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Select 3 active security steps in your pipeline (e.g. Gitleaks, CodeQL, Cosign).",
+        "expect": "Three distinct pipeline steps chosen"
+      },
+      {
+        "id": "s2",
+        "instruction": "Map each step to its exact NIST SSDF practice task ID (e.g. PW.5.1, PW.7.1, PS.2.1).",
+        "expect": "Accurate SSDF task mapping"
+      },
+      {
+        "id": "s3",
+        "instruction": "Verify what audit artifact each step generates (SARIF report, SBOM JSON, or Sigstore transparency log entry).",
+        "expect": "Documented audit evidence trail"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "2-2-5-AI-Agent-and-MCP-Security",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I understand Model Context Protocol (MCP) tool execution boundaries."
+    },
+    {
+      "id": "c2",
+      "text": "I can deploy Context Firewall (ctxfw) to filter untrusted prompt injections."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What security boundary must be enforced on autonomous AI agents connected to MCP tools?",
+      "choices": [
+        "Strict tool capability allowlists and isolated network egress",
+        "Unlimited root access to the host server",
+        "Disabled logging to keep prompts secret",
+        "Sharing admin API keys across all agents"
+      ],
+      "answer": 0,
+      "explain": "Agents should operate under least privilege with strictly bounded tools and monitored network egress."
+    }
+  ],
+  "lab": {
+    "title": "Audit MCP Server Permissions",
+    "prereqs": [
+      "MCP configuration file"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Review MCP server configs and remove shell execution tools from public-facing agents.",
+        "expect": "Hardened agent profile"
+      }
+    ]
+  }
+}

@@ -13,7 +13,7 @@ An outcome-focused baseline of secure-development practices, organized into four
 - **PW — Produce Well-Secured Software**: apply secure design, coding, testing, and code review practices. The bulk of SAST, SCA, threat modeling, and testing activities live here.
 - **RV — Respond to Vulnerabilities**: identify, assess, and remediate vulnerabilities discovered after release, including through external disclosure programs.
 
-SSDF says *what* outcomes to achieve, not *how* to build your pipeline — which makes it well suited to regulated environments and US federal procurement (Executive Order 14028 references SSDF directly). Teams use it as a compliance mapping layer over their existing pipeline. The current final version is SSDF 1.1 (February 2022); NIST published a draft SP 800-218 Rev. 1 (SSDF 1.2) for public comment in December 2025, so check for the final text when mapping controls.
+SSDF says *what* outcomes to achieve, not *how* to build your pipeline — which makes it well suited to regulated environments and US federal procurement (Executive Order 14028 references SSDF directly). Teams use it as a compliance mapping layer over their existing pipeline. The current final version is SSDF 1.1 (February 2022); NIST published a draft SP 800-218 Rev. 1 (SSDF 1.2) for public comment in December 2025, so check for the final text when mapping controls. See our dedicated [NIST SSDF Alignment Guide and Master Mapping Matrix](../3-Governance/3-1-Compliance-Auditing/3-1-4-NIST-SSDF-Alignment.md) for full practice-by-practice pipeline mapping.
 
 ### OWASP SAMM — Software Assurance Maturity Model ([owaspsamm.org](https://owaspsamm.org/))
 
@@ -25,7 +25,7 @@ SAMM's primary use is the **assessment**: run SAMM against your organization to 
 
 Zooms into concrete technical activities inside CI/CD and assigns them to maturity levels across dimensions like Build, Deploy, Test, and Culture. Where SAMM sets strategic direction, DSOMM drives day-to-day engineering adoption — it tells you *which specific pipeline activity* to implement next.
 
-For example, DSOMM distinguishes between "secrets are scanned in CI" (level 1) and "secrets are scanned pre-commit with automatic block" (level 2) and "secret rotation is automated and verified" (level 3). This specificity makes it a useful benchmark for platform and AppSec teams.
+For example, DSOMM distinguishes between "secrets are scanned in CI" (level 1) and "secrets are scanned pre-commit with automatic block" (level 2) and "secret rotation is automated and verified" (level 3). This specificity makes it a useful benchmark for platform and AppSec teams. See our dedicated [OWASP DSOMM Technical Matrix & Roadmap](../3-Governance/3-3-Reporting/3-3-5-OWASP-DSOMM.md) for full dimensions and evaluation checklists.
 
 ### SLSA — Supply-chain Levels for Software Artifacts ([slsa.dev](https://slsa.dev/))
 
@@ -37,7 +37,7 @@ A graded framework for build integrity and verifiable provenance. SLSA v1.0 and 
 
 The former Level 4 (two-party review, hermetic and reproducible builds) was removed from the Build Track in v1.0; those properties are now addressed through separate practices and the **Source Track** introduced in v1.2, which covers how source revisions are produced and protected.
 
-In practice, reaching Build Level 2 with GitHub Actions and Sigstore is achievable for most teams and satisfies most current regulatory and customer requirements. Level 3 is the target for critical infrastructure software.
+In practice, reaching Build Level 2 with GitHub Actions and Sigstore is achievable for most teams and satisfies most current regulatory and customer requirements. Level 3 is the target for critical infrastructure software. See our complete [SLSA Framework Guide](../2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-5-SLSA-Framework.md) for provenance generation and automated admission policies.
 
 ### OWASP Top 10 CI/CD Security Risks ([owasp.org](https://owasp.org/www-project-top-10-ci-cd-security-risks/))
 
@@ -48,6 +48,8 @@ The canonical list of risks to the pipeline itself — an important complement t
 - **CICD-SEC-3**: Dependency Chain Abuse (typosquatting, malicious packages)
 - **CICD-SEC-4**: Poisoned Pipeline Execution (PPE) — untrusted code running in a trusted context
 - **CICD-SEC-6**: Insufficient Credential Hygiene — long-lived tokens in environment variables or logs
+
+See our comprehensive [OWASP Top 10 CI/CD Security Risks Playbook](../2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-4-OWASP-Top-10-CICD-Security-Risks.md) for detailed attack vectors, vulnerable workflows, and mitigation configurations across GitHub Actions and Jenkins. Also see [OpenSSF Scorecard and Automated Gates](../2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-6-OpenSSF-Scorecard-and-Automated-Gates.md).
 
 ### OWASP Proactive Controls / ASVS / Top 10
 

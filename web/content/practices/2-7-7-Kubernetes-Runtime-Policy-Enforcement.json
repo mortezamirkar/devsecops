@@ -1,0 +1,41 @@
+{
+  "slug": "2-7-7-Kubernetes-Runtime-Policy-Enforcement",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I know how Kyverno and Cilium enforce runtime isolation in Kubernetes."
+    },
+    {
+      "id": "c2",
+      "text": "I can block privileged containers and hostPath mounts using admission controllers."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Which Kubernetes component intercepts API requests before pods are scheduled to enforce security policies?",
+      "choices": [
+        "Validating Admission Webhook (e.g. Kyverno / OPA Gatekeeper)",
+        "kube-proxy",
+        "CoreDNS",
+        "cAdvisor"
+      ],
+      "answer": 0,
+      "explain": "Admission controllers intercept pod specifications to validate signatures, non-root users, and security contexts."
+    }
+  ],
+  "lab": {
+    "title": "Enforce Disallow-Privileged Policy",
+    "prereqs": [
+      "Kubectl access"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Deploy a Kyverno ClusterPolicy rejecting pods with securityContext.privileged: true.",
+        "expect": "Policy enforced"
+      }
+    ]
+  }
+}

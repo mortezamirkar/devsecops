@@ -48,6 +48,12 @@ export function Layout() {
             Path
           </NavLink>
           <NavLink
+            to="/maturity"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            Maturity Radar
+          </NavLink>
+          <NavLink
             to="/progress"
             className={({ isActive }) => (isActive ? "active" : "")}
           >

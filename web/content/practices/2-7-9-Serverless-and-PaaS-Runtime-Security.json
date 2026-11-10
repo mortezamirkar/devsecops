@@ -1,0 +1,41 @@
+{
+  "slug": "2-7-9-Serverless-and-PaaS-Runtime-Security",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I know how function permissions and execution timeouts mitigate serverless attacks."
+    },
+    {
+      "id": "c2",
+      "text": "I can secure environment variables and ephemeral /tmp storage in Lambda/Cloud Functions."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What is a critical security practice for serverless functions (e.g. AWS Lambda)?",
+      "choices": [
+        "Assign per-function minimal IAM roles and minimize execution timeouts",
+        "Share one root IAM role across all 50 functions",
+        "Leave /tmp readable to all users",
+        "Disable all cloud logging"
+      ],
+      "answer": 0,
+      "explain": "Each serverless function should execute with its own distinct, least-privilege IAM execution role."
+    }
+  ],
+  "lab": {
+    "title": "Audit Serverless IAM Roles",
+    "prereqs": [
+      "Cloud CLI or Terraform definition"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Verify that serverless functions do not have wildcard (*) cloud IAM permissions.",
+        "expect": "Scoped IAM policies confirmed"
+      }
+    ]
+  }
+}

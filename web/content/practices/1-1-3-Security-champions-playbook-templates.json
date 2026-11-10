@@ -1,0 +1,41 @@
+{
+  "slug": "1-1-3-Security-champions-playbook-templates",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "I know how to structure a Security Champion charter and onboarding path."
+    },
+    {
+      "id": "c2",
+      "text": "I can run a monthly champion sync with measurable deliverables."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What is the primary role of a Security Champion?",
+      "choices": [
+        "Act as the security voice embedded in the development team",
+        "Write all code for the security team",
+        "Approve payroll budgets",
+        "Replace automated SAST tools entirely"
+      ],
+      "answer": 0,
+      "explain": "Champions bridge the gap between centralized AppSec and distributed engineering squads."
+    }
+  ],
+  "lab": {
+    "title": "Champion Program Charter",
+    "prereqs": [
+      "Team structure overview"
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Draft a 1-page Security Champion charter with 10% dedicated time allocation.",
+        "expect": "Approved charter draft"
+      }
+    ]
+  }
+}

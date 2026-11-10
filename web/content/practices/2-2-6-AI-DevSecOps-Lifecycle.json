@@ -1,0 +1,52 @@
+{
+  "slug": "2-2-6-AI-DevSecOps-Lifecycle",
+  "checklist": [
+    { "id": "c1", "text": "I understand the risk of hallucinated dependencies (slopsquatting) from AI coding assistants." },
+    { "id": "c2", "text": "I know why Python pickle models are unsafe and why SafeTensors should be mandated." },
+    { "id": "c3", "text": "I can guard autonomous CI review bots against indirect prompt injection." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What supply chain attack involves adversaries registering non-existent package names frequently hallucinated by AI coding models?",
+      "choices": [
+        "Slopsquatting / Dependency Hallucination Attack",
+        "SQL Injection",
+        "Padding Oracle Attack",
+        "Smurf Attack"
+      ],
+      "answer": 0,
+      "explain": "Attackers analyze common LLM hallucinations and publish malicious packages under those names to compromise developers who copy AI suggestions."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Loading machine learning models serialized with Python's 'pickle' library can execute arbitrary remote code on the host machine.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Pickle serialization is fundamentally insecure by design because it allows arbitrary bytecode execution during unpickling. SafeTensors eliminates this risk."
+    }
+  ],
+  "lab": {
+    "title": "Evaluate AI DevSecOps Guardrails",
+    "prereqs": ["Terminal or Python environment"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Inspect your application's dependency intake. Are newly published packages subject to a 7-day cooldown quarantine in your private package registry mirror?",
+        "expect": "Verification of package cooldown rules"
+      },
+      {
+        "id": "s2",
+        "instruction": "Verify model storage formats. Check whether machine learning models are saved as .safetensors rather than .pkl or .pt files.",
+        "expect": "Model format inventory"
+      },
+      {
+        "id": "s3",
+        "instruction": "Test an AI pull request review bot or prompt with promptfoo to ensure it rejects indirect prompt injection attempts.",
+        "expect": "Passing promptfoo evaluation report"
+      }
+    ]
+  }
+}
