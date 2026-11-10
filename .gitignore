@@ -4,6 +4,12 @@
 **/.DS_Store
 **/._.DS_Store
 
+# MkDocs build output
+_site/
+site/
+.venv
+**/__pycache__/
+
 # Learning lab
 **/node_modules/
 api/data/
