@@ -1,0 +1,52 @@
+{
+  "slug": "2-2-7-OWASP-Top-10-for-LLM-Applications",
+  "checklist": [
+    { "id": "c1", "text": "I can identify the OWASP Top 10 risks for LLM applications including Prompt Injection and Excessive Agency." },
+    { "id": "c2", "text": "I know why pickled model files (.pkl, .bin) are unsafe and why .safetensors is required." },
+    { "id": "c3", "text": "I understand how to integrate automated adversarial red-teaming (e.g. Promptfoo) into CI/CD pipelines." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "Why is loading model weights from legacy Python pickle formats (.pkl, .bin) dangerous in machine learning CI/CD pipelines?",
+      "choices": [
+        "Pickle deserialization allows arbitrary code execution (RCE) on the host machine",
+        "Pickle files take up 100x more disk space than standard formats",
+        "Pickle files cannot run on Linux servers",
+        "Pickle files are only compatible with JavaScript"
+      ],
+      "answer": 0,
+      "explain": "Python's pickle module executes arbitrary bytecode during unpickling, allowing attackers to embed reverse shells inside machine learning weight checkpoints."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Indirect prompt injection occurs when an attacker hides malicious instructions inside external data (such as web pages, customer emails, or PR diffs) that the LLM later processes.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Indirect prompt injection exploits the model's inability to distinguish between system instructions and untrusted third-party data retrieved into context."
+    }
+  ],
+  "lab": {
+    "title": "Configure an Automated LLM Prompt Security Evaluation",
+    "prereqs": ["Node.js 18+ installed"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Inspect a prompt template to ensure external user inputs are wrapped inside structural XML tags (e.g. <user_query>...</user_query>).",
+        "expect": "Clear separation between system instructions and untrusted user input."
+      },
+      {
+        "id": "s2",
+        "instruction": "Initialize a promptfoo red-teaming configuration with plugins for 'prompt-injection' and 'pii-leakage'.",
+        "expect": "A valid promptfooconfig.yaml targeting your LLM prompt endpoint."
+      },
+      {
+        "id": "s3",
+        "instruction": "Run 'npx promptfoo eval' in CI to simulate adversarial inputs and assert zero jailbreak vulnerabilities before release.",
+        "expect": "Automated evaluation report verifying prompt guardrails blocked injected attacks."
+      }
+    ]
+  }
+}

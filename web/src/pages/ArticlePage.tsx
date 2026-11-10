@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import { Link, useParams } from "react-router-dom";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
-import { fetchArticle } from "../api";
+import { fetchArticle, getCachedArticle, prefetchArticle } from "../api";
 import { useProgress } from "../progress";
 import type { Article } from "../types";
 
@@ -29,23 +29,29 @@ function buildToc(markdown: string): TocItem[] {
 export function ArticlePage() {
   const { slug = "" } = useParams();
   const { orderedSlugs, progress, updateArticle } = useProgress();
-  const [article, setArticle] = useState<Article | null>(null);
+  const [article, setArticle] = useState<Article | null>(() => getCachedArticle(slug));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    setArticle(null);
-    setError(null);
-    void fetchArticle(slug)
-      .then((data) => {
-        if (!cancelled) setArticle(data);
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Failed to load");
-        }
-      });
+    const cached = getCachedArticle(slug);
+    if (cached) {
+      setArticle(cached);
+      setError(null);
+    } else {
+      setArticle(null);
+      setError(null);
+      void fetchArticle(slug)
+        .then((data) => {
+          if (!cancelled) setArticle(data);
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setError(err instanceof Error ? err.message : "Failed to load");
+          }
+        });
+    }
     return () => {
       cancelled = true;
     };
@@ -62,6 +68,13 @@ export function ArticlePage() {
     index >= 0 && index < orderedSlugs.length - 1
       ? orderedSlugs[index + 1]
       : null;
+
+  // Background prefetching of next chronological article
+  useEffect(() => {
+    if (next) {
+      prefetchArticle(next);
+    }
+  }, [next]);
 
   const markRead = async () => {
     setSaving(true);

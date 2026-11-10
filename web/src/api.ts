@@ -12,12 +12,36 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export function fetchArticles() {
-  return request<{ articles: ArticleMeta[] }>("/api/articles");
+// In-Memory Caches for 0ms Navigation
+const articleCache = new Map<string, Article>();
+let articlesListCache: { articles: ArticleMeta[] } | null = null;
+
+export async function fetchArticles(): Promise<{ articles: ArticleMeta[] }> {
+  if (articlesListCache) return articlesListCache;
+  const data = await request<{ articles: ArticleMeta[] }>("/api/articles");
+  articlesListCache = data;
+  return data;
 }
 
-export function fetchArticle(slug: string) {
-  return request<Article>(`/api/articles/${encodeURIComponent(slug)}`);
+export async function fetchArticle(slug: string): Promise<Article> {
+  if (articleCache.has(slug)) {
+    return articleCache.get(slug)!;
+  }
+  const data = await request<Article>(`/api/articles/${encodeURIComponent(slug)}`);
+  articleCache.set(slug, data);
+  return data;
+}
+
+export function getCachedArticle(slug: string): Article | null {
+  return articleCache.get(slug) || null;
+}
+
+export function prefetchArticle(slug: string): void {
+  if (!articleCache.has(slug)) {
+    void fetchArticle(slug).catch(() => {
+      // Background prefetch error ignored
+    });
+  }
 }
 
 export function fetchProgress() {

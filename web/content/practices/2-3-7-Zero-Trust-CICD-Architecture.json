@@ -1,0 +1,52 @@
+{
+  "slug": "2-3-7-Zero-Trust-CICD-Architecture",
+  "checklist": [
+    { "id": "c1", "text": "I understand how OIDC Workload Identity Federation eliminates static cloud secrets in CI/CD." },
+    { "id": "c2", "text": "I can configure ephemeral, single-job runners and block access to cloud metadata services (169.254.169.254)." },
+    { "id": "c3", "text": "I know how to restrict runner outbound network traffic using Kubernetes NetworkPolicies." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "How does OpenID Connect (OIDC) Workload Identity Federation improve CI/CD security compared to traditional static cloud secrets?",
+      "choices": [
+        "It exchanges short-lived, signed JWTs with cloud IAM for temporary credentials, eliminating long-lived credentials stored in repo secrets",
+        "It speeds up compilation times by caching credentials in public Git commits",
+        "It disables authentication entirely so runners do not need permissions",
+        "It requires developers to manually type their personal password for every commit"
+      ],
+      "answer": 0,
+      "explain": "OIDC federation allows the runner to obtain short-lived, dynamically scoped credentials directly from the cloud provider without storing any long-lived secret in the repository."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "In a cloud-hosted CI runner, blocking outbound traffic to the link-local metadata IP 169.254.169.254 prevents compromised dependencies from stealing underlying VM or node IAM roles.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "Querying the Instance Metadata Service (IMDS) at 169.254.169.254 is a primary attack vector used by malicious dependencies to harvest cloud credentials from host instances."
+    }
+  ],
+  "lab": {
+    "title": "Configure and Verify Zero-Trust OIDC Workflow Permissions",
+    "prereqs": ["GitHub repository with Actions enabled", "AWS IAM or cloud provider account"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Set 'permissions: {}' at the top level of the GitHub Actions workflow file to enforce a default-deny security baseline.",
+        "expect": "Workflow explicitly denies all API token privileges by default."
+      },
+      {
+        "id": "s2",
+        "instruction": "Grant 'id-token: write' and 'contents: read' only to the specific job requiring cloud authentication.",
+        "expect": "Scoped job permissions allowing OIDC JWT generation without granting broad administrative scopes."
+      },
+      {
+        "id": "s3",
+        "instruction": "Verify that the cloud IAM role trust policy contains a strict 'StringLike' condition restricting the 'sub' claim to the specific repository and branch.",
+        "expect": "Cloud IAM rejects requests originating from unauthorized branches or fork repositories."
+      }
+    ]
+  }
+}

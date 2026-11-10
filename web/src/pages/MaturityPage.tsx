@@ -94,9 +94,13 @@ export function MaturityPage() {
     } catch {
       // Fallback
     }
-    // Default baseline: check level 1 practices
+    // Default baseline: level 1 practices active
     return { st1: true, dy1: true, sc1: true, in1: true, gv1: true };
   });
+
+  const [activeHoverAxis, setActiveHoverAxis] = useState<number | null>(null);
+  const [showTable, setShowTable] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -123,6 +127,14 @@ export function MaturityPage() {
       }
     }
     setCheckedIds(updated);
+    showToast(`Preset Level ${targetLevel} applied`);
+  };
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    setTimeout(() => {
+      setToastMsg((cur) => (cur === msg ? null : cur));
+    }, 2800);
   };
 
   const scores = useMemo(() => {
@@ -136,11 +148,11 @@ export function MaturityPage() {
     return { dimScores, overall };
   }, [checkedIds]);
 
-  // Compute Radar SVG geometry
-  const size = 380;
+  // Radar geometry
+  const size = 400;
   const cx = size / 2;
   const cy = size / 2;
-  const radius = size * 0.38;
+  const radius = size * 0.36;
   const totalAxes = DIMENSIONS.length;
 
   const getCoordinates = (axisIndex: number, value: number, maxVal = 5) => {
@@ -152,7 +164,6 @@ export function MaturityPage() {
     };
   };
 
-  // Generate grid rings
   const rings = [1, 2, 3, 4, 5];
   const ringPolygons = rings.map((ringLevel) => {
     const points = DIMENSIONS.map((_, i) => {
@@ -162,7 +173,6 @@ export function MaturityPage() {
     return { level: ringLevel, points };
   });
 
-  // User score polygon
   const userPolygonPoints = DIMENSIONS.map((dim, i) => {
     const val = scores.dimScores[dim.id] || 0;
     const { x, y } = getCoordinates(i, Math.max(0.2, val));
@@ -209,22 +219,29 @@ export function MaturityPage() {
     a.download = `devsecops-maturity-assessment-${new Date().toISOString().split("T")[0]}.md`;
     a.click();
     URL.revokeObjectURL(url);
+    showToast("Report exported as Markdown (.md)");
   };
 
   return (
     <div className="maturity-container">
-      <div className="maturity-header">
+      {toastMsg && (
+        <aside className="toast" role="status" aria-live="polite">
+          {toastMsg}
+        </aside>
+      )}
+
+      <header className="maturity-header">
         <h1 className="section-title">DevSecOps Maturity Radar & Assessment</h1>
         <p className="muted">
           Benchmark your organization’s pipeline and governance against <strong>OWASP DSOMM</strong> and <strong>NIST SSDF (SP 800-218)</strong>.
           Check off the practices your engineering teams actively enforce in code and CI/CD.
         </p>
-      </div>
+      </header>
 
-      <div className="maturity-overview-card">
+      <section className="maturity-overview-card" aria-label="Maturity Summary">
         <div className="maturity-radar-col">
-          <div className="radar-wrapper">
-            <svg viewBox={`0 0 ${size} ${size}`} className="radar-svg" role="img" aria-label="DevSecOps Maturity Spider Chart">
+          <div className="radar-wrapper" role="region" aria-label="DevSecOps Maturity Spider Chart">
+            <svg viewBox={`0 0 ${size} ${size}`} className="radar-svg" role="img" aria-label="Maturity Radar Chart">
               {/* Background Web Rings */}
               {ringPolygons.map((ring) => (
                 <polygon
@@ -232,7 +249,6 @@ export function MaturityPage() {
                   points={ring.points}
                   className="radar-ring"
                   fill="none"
-                  stroke="var(--line)"
                   strokeWidth="1"
                   strokeDasharray={ring.level === 5 ? "none" : "2,3"}
                 />
@@ -247,31 +263,60 @@ export function MaturityPage() {
               {/* User Score Filled Polygon */}
               <polygon points={userPolygonPoints} className="radar-polygon" />
 
-              {/* User Score Vertices */}
+              {/* User Score Vertices with focus and hover interaction */}
               {DIMENSIONS.map((dim, i) => {
                 const val = scores.dimScores[dim.id] || 0;
                 const { x, y } = getCoordinates(i, Math.max(0.2, val));
-                return <circle key={dim.id} cx={x} cy={y} r="4.5" className="radar-dot" />;
+                const isHovered = activeHoverAxis === i;
+                return (
+                  <g key={dim.id}>
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={isHovered ? "7" : "5"}
+                      className={`radar-dot ${isHovered ? "highlight" : ""}`}
+                      tabIndex={0}
+                      role="graphics-symbol"
+                      aria-label={`${dim.shortName}: ${val} out of 5`}
+                      onMouseEnter={() => setActiveHoverAxis(i)}
+                      onMouseLeave={() => setActiveHoverAxis(null)}
+                      onFocus={() => setActiveHoverAxis(i)}
+                      onBlur={() => setActiveHoverAxis(null)}
+                    />
+                  </g>
+                );
               })}
 
-              {/* Labels */}
+              {/* Dimension Labels */}
               {DIMENSIONS.map((dim, i) => {
                 const { x, y } = getCoordinates(i, 5.75);
                 const score = scores.dimScores[dim.id] || 0;
+                const isHovered = activeHoverAxis === i;
                 return (
                   <text
                     key={dim.id}
                     x={x}
                     y={y}
-                    className="radar-label"
+                    className={`radar-label ${isHovered ? "highlight" : ""}`}
                     textAnchor="middle"
                     dominantBaseline="central"
                   >
-                    {dim.shortName} ({score.toFixed(0)}/5)
+                    {dim.shortName} ({score}/5)
                   </text>
                 );
               })}
             </svg>
+          </div>
+
+          <div className="radar-a11y-toggle">
+            <button
+              type="button"
+              className="btn btn-ghost a11y-btn"
+              onClick={() => setShowTable((prev) => !prev)}
+              aria-expanded={showTable}
+            >
+              {showTable ? "Hide Data Table" : "Show Accessible Data Table"}
+            </button>
           </div>
         </div>
 
@@ -283,9 +328,10 @@ export function MaturityPage() {
           <h2 className="score-tier-title">{currentTier.label}</h2>
           <p className="score-tier-desc">{currentTier.desc}</p>
 
-          <div className="preset-bar">
+          <div className="preset-bar" role="group" aria-label="Maturity Presets">
             <span className="preset-label">Presets:</span>
             <button type="button" className="preset-btn" onClick={() => setPreset(1)}>Level 1</button>
+            <button type="button" className="preset-btn" onClick={() => setPreset(2)}>Level 2</button>
             <button type="button" className="preset-btn" onClick={() => setPreset(3)}>Level 3</button>
             <button type="button" className="preset-btn" onClick={() => setPreset(4)}>Level 4</button>
             <button type="button" className="preset-btn" onClick={() => setPreset(5)}>Level 5</button>
@@ -298,29 +344,64 @@ export function MaturityPage() {
             <button
               type="button"
               className="btn btn-ghost"
-              onClick={() => setCheckedIds({})}
+              onClick={() => {
+                setCheckedIds({});
+                showToast("Assessment reset");
+              }}
             >
-              Reset All
+              Reset
             </button>
           </div>
 
-          <div className="governance-crosslink">
-            <span>Aligned with:</span>
-            <Link to="/article/3-3-5-OWASP-DSOMM" className="text-link">OWASP DSOMM Guide</Link>
+          <nav className="governance-crosslink" aria-label="Reference Frameworks">
+            <span>Frameworks:</span>
+            <Link to="/article/3-3-5-OWASP-DSOMM" className="text-link">OWASP DSOMM</Link>
             <span>&middot;</span>
-            <Link to="/article/3-1-4-NIST-SSDF-Alignment" className="text-link">NIST SSDF Mapping</Link>
-          </div>
+            <Link to="/article/3-1-4-NIST-SSDF-Alignment" className="text-link">NIST SSDF Matrix</Link>
+            <span>&middot;</span>
+            <Link to="/article/2-3-6-5-SLSA-Framework" className="text-link">SLSA v1.0</Link>
+          </nav>
         </div>
-      </div>
+      </section>
 
-      <div className="maturity-checklist-section">
+      {/* Accessible Data Table for Screen Readers & Comparison */}
+      {showTable && (
+        <section className="a11y-table-card flash" aria-label="Tabular Maturity Breakdown">
+          <h2 className="sub-title" style={{ fontSize: "1.2rem", marginTop: 0 }}>Maturity Breakdown Table</h2>
+          <table className="sr-table">
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Score</th>
+                <th scope="col">Target Level</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DIMENSIONS.map((dim) => {
+                const val = scores.dimScores[dim.id] || 0;
+                return (
+                  <tr key={dim.id}>
+                    <th scope="row">{dim.name}</th>
+                    <td>{val} / 5</td>
+                    <td>Level {Math.min(5, val + 1)}</td>
+                    <td>{val >= 3 ? "Compliant" : "Needs Adoption"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      <section className="maturity-checklist-section" aria-label="Checklist Evaluation">
         <h2 className="sub-title">Detailed Dimension Evaluation</h2>
         <div className="dimension-grid">
           {DIMENSIONS.map((dim) => {
             const dimScore = scores.dimScores[dim.id] || 0;
             return (
               <div key={dim.id} className="dimension-card">
-                <div className="dimension-header">
+                <header className="dimension-header">
                   <div>
                     <h3 className="dim-title">{dim.name}</h3>
                     <p className="dim-desc">{dim.description}</p>
@@ -328,9 +409,9 @@ export function MaturityPage() {
                   <div className="dim-score-pill">
                     Score: <strong>{dimScore}</strong> / 5
                   </div>
-                </div>
+                </header>
 
-                <div className="practice-list">
+                <div className="practice-list" role="group" aria-label={`${dim.shortName} practices`}>
                   {dim.practices.map((practice) => {
                     const isChecked = !!checkedIds[practice.id];
                     return (
@@ -356,7 +437,7 @@ export function MaturityPage() {
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

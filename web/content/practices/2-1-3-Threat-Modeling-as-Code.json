@@ -1,0 +1,52 @@
+{
+  "slug": "2-1-3-Threat-Modeling-as-Code",
+  "checklist": [
+    { "id": "c1", "text": "I can define trust boundaries, processes, and data stores programmatically using pytm or Mermaid DFDs." },
+    { "id": "c2", "text": "I understand how to automate STRIDE threat generation within a CI/CD pull request workflow." },
+    { "id": "c3", "text": "I know how to block pull requests when architectural changes introduce unmitigated high-risk threats." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "What is the primary advantage of Threat Modeling as Code (TMaC) over traditional whiteboard threat modeling?",
+      "choices": [
+        "Models are version-controlled in Git, evolve continuously with code changes, and can be validated in CI/CD",
+        "It eliminates the need for software developers to think about security",
+        "It only works on proprietary commercial mainframes",
+        "It replaces all automated vulnerability scanning tools completely"
+      ],
+      "answer": 0,
+      "explain": "TMaC treats threat models as living code artifacts colocated with application code, preventing architectural drift and enabling automated CI/CD gating."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "In a TMaC workflow, modifying an infrastructure-as-code file to open a public ingress should prompt an automated check verifying that the threat model reflects the updated trust boundary.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "A core benefit of continuous threat modeling is detecting architectural drift when code changes trust boundaries without a corresponding threat model review."
+    }
+  ],
+  "lab": {
+    "title": "Define and Evaluate a Microservice Threat Model with pytm",
+    "prereqs": ["Python 3.10+ installed", "pytm package installed ('pip install pytm')"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Create a Python threat model file defining an Actor (Client), Server (API Gateway), and Datastore (Database) across Public and Private boundaries.",
+        "expect": "A valid pytm Python script declaring elements, trust boundaries, and Dataflow connections."
+      },
+      {
+        "id": "s2",
+        "instruction": "Execute 'python model.py --report output.md' to generate automated STRIDE findings.",
+        "expect": "Markdown report detailing identified threats such as Spoofing, Information Disclosure, and Elevation of Privilege."
+      },
+      {
+        "id": "s3",
+        "instruction": "Annotate the Dataflow with 'authenticated=True' and Datastore with 'isEncryptedAtRest=True' and re-run to verify threat mitigation.",
+        "expect": "Generated report confirms threats are marked as mitigated by cryptographic controls."
+      }
+    ]
+  }
+}

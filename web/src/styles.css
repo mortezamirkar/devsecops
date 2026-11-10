@@ -1101,6 +1101,214 @@ textarea {
   }
 }
 
+/* ==========================================================================
+   Bento Grid & Home Layout (Swiss / Minimalist from ui-ux-pro-max)
+   ========================================================================== */
+.home-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.hero-lead {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--btn-fg);
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--paper-deep);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.bento-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.bento-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.bento-card.featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--panel-bg) 60%);
+  border-color: var(--accent);
+}
+
+.bento-icon-box {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  background: var(--paper-deep);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-xs);
+  border: 1px solid var(--line);
+}
+
+.bento-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.bento-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.card-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: var(--space-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Toast feedback badge */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+  border: 1px solid var(--line);
+  animation: flashIn 200ms ease;
+}
+
+/* Radar Accessibility Table */
+.radar-a11y-toggle {
+  margin-top: var(--space-sm);
+  display: flex;
+  justify-content: center;
+}
+
+.a11y-btn {
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+}
+
+.a11y-table-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.sr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.sr-table th,
+.sr-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.sr-table th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sr-table td {
+  color: var(--ink-muted);
+}
+
+.radar-dot.highlight {
+  fill: var(--accent-hover);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.radar-label.highlight {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .flash {
   animation: flashIn 360ms ease;
 }

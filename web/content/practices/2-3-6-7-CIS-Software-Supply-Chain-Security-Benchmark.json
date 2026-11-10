@@ -1,0 +1,52 @@
+{
+  "slug": "2-3-6-7-CIS-Software-Supply-Chain-Security-Benchmark",
+  "checklist": [
+    { "id": "c1", "text": "I understand the four core assessment domains of the CIS Supply Chain Benchmark (Source, Build, Dependencies, Artifacts)." },
+    { "id": "c2", "text": "I can configure branch protection and least privilege OIDC tokens in GitHub Actions / GitLab CI." },
+    { "id": "c3", "text": "I know how to audit lockfile integrity, dependency cooldown periods, and verify signed provenance before deployment." }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "prompt": "According to the CIS Software Supply Chain Benchmark, how should cloud credentials be granted to build runners?",
+      "choices": [
+        "Ephemeral OIDC Workload Identity Federation with short-lived tokens and scoped permissions",
+        "Permanent root cloud access keys stored in repository secrets",
+        "Hardcoded plaintext credentials committed to a private Git repository",
+        "SSH private keys shared among all engineering team members"
+      ],
+      "answer": 0,
+      "explain": "CIS Benchmark Section 2 mandates replacing long-lived static cloud keys with short-lived, cryptographically verifiable OIDC tokens."
+    },
+    {
+      "id": "q2",
+      "type": "tf",
+      "prompt": "Running 'npm ci --ignore-scripts' or 'pnpm install --frozen-lockfile' protects against malicious lifecycle script execution during dependency installation.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "explain": "CIS Benchmark Section 3 recommends disabling pre/post-install lifecycle scripts unless explicitly audited, as malicious packages often exploit lifecycle scripts to exfiltrate secrets."
+    }
+  ],
+  "lab": {
+    "title": "Audit Repository Branch Protection and Permissions",
+    "prereqs": ["GitHub CLI (gh) installed and authenticated"],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Run 'gh api repos/:owner/:repo/branches/main/protection' to inspect current branch protection rules.",
+        "expect": "JSON output displaying required approvals, required status checks, and enforcement on admins."
+      },
+      {
+        "id": "s2",
+        "instruction": "Verify that 'permissions: read-all' is configured at the workflow root in all '.github/workflows/*.yml' files.",
+        "expect": "Confirm workflows grant minimal explicit permissions only where required."
+      },
+      {
+        "id": "s3",
+        "instruction": "Inspect workflow action references to ensure all third-party actions are pinned by full 40-character commit SHAs instead of mutable tags.",
+        "expect": "Actions referenced by commit SHA with version comment (e.g. actions/checkout@11bd719... # v4.2.2)."
+      }
+    ]
+  }
+}

@@ -1,23 +1,46 @@
 import type { Practice } from "./types";
 
-const modules = import.meta.glob("../../content/practices/*.json", {
-  eager: true,
-  import: "default",
-}) as Record<string, Practice>;
+const loaders = import.meta.glob("../../content/practices/*.json") as Record<
+  string,
+  () => Promise<{ default: Practice }>
+>;
 
-const bySlug = new Map<string, Practice>();
-for (const practice of Object.values(modules)) {
-  if (practice?.slug) bySlug.set(practice.slug, practice);
-}
+const cache = new Map<string, Practice>();
 
-export function getPractice(slug: string): Practice {
-  return (
-    bySlug.get(slug) || {
+export async function fetchPractice(slug: string): Promise<Practice> {
+  if (cache.has(slug)) return cache.get(slug)!;
+
+  const key = `../../content/practices/${slug}.json`;
+  const loader = loaders[key];
+  if (!loader) {
+    const fallback: Practice = {
       slug,
       stub: true,
       checklist: [],
       quiz: [],
       lab: null,
-    }
-  );
+    };
+    cache.set(slug, fallback);
+    return fallback;
+  }
+
+  try {
+    const mod = await loader();
+    const data = (mod && "default" in mod ? mod.default : mod) as Practice;
+    cache.set(slug, data);
+    return data;
+  } catch (err) {
+    console.error(`Failed to load practice for ${slug}:`, err);
+    return {
+      slug,
+      stub: true,
+      checklist: [],
+      quiz: [],
+      lab: null,
+    };
+  }
+}
+
+export function getCachedPractice(slug: string): Practice | null {
+  return cache.get(slug) || null;
 }

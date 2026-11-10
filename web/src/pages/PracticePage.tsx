@@ -1,11 +1,23 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getPractice } from "../practices";
+import { fetchPractice, getCachedPractice } from "../practices";
 import { useProgress } from "../progress";
+import type { Practice } from "../types";
 
 export function PracticePage() {
   const { slug = "" } = useParams();
-  const practice = useMemo(() => getPractice(slug), [slug]);
+  const [practice, setPractice] = useState<Practice>(() => {
+    return (
+      getCachedPractice(slug) || {
+        slug,
+        stub: true,
+        checklist: [],
+        quiz: [],
+        lab: null,
+      }
+    );
+  });
+  const [loading, setLoading] = useState(!getCachedPractice(slug));
   const { progress, updateArticle } = useProgress();
   const articleProgress = progress.articles[slug] || {};
 
@@ -22,6 +34,26 @@ export function PracticePage() {
       ? articleProgress.quizScore
       : null,
   );
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = getCachedPractice(slug);
+    if (cached) {
+      setPractice(cached);
+      setLoading(false);
+    } else {
+      setLoading(true);
+      void fetchPractice(slug).then((data) => {
+        if (!cancelled) {
+          setPractice(data);
+          setLoading(false);
+        }
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
 
   useEffect(() => {
     setChecklistDone(articleProgress.checklistDone || []);
@@ -64,6 +96,14 @@ export function PracticePage() {
       read: true,
     });
   };
+
+  if (loading && practice.stub) {
+    return (
+      <section className="practice flash">
+        <p className="muted">Loading practice…</p>
+      </section>
+    );
+  }
 
   if (practice.stub) {
     return (

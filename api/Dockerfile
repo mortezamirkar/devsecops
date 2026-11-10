@@ -2,6 +2,9 @@ FROM docker.arvancloud.ir/library/node:22-alpine
 
 WORKDIR /app
 
+# Configure Liara NPM Mirror globally
+RUN npm config set registry https://package-mirror.liara.ir/repository/npm/ --global
+
 COPY .npmrc ./.npmrc
 COPY api/package.json ./
 RUN npm install --omit=dev
