@@ -90,10 +90,12 @@ If you need earlier editions, see the [old-versions](https://github.com/OWASP/De
     - [3-1-1-Compliance-Auditing](3-Governance/3-1-Compliance-Auditing/3-1-1-Compliance-Auditing.md)
     - [3-1-2-Policy-as-code](3-Governance/3-1-Compliance-Auditing/3-1-2-Policy-as-code.md)
     - [3-1-3-Security-benchmarking](3-Governance/3-1-Compliance-Auditing/3-1-3-Security-benchmarking.md)
+    - [3-1-4-NIST-SSDF-Alignment](3-Governance/3-1-Compliance-Auditing/3-1-4-NIST-SSDF-Alignment.md)
   - [3-2-Data-protection](3-Governance/3-2-Data-protection.md)
   - 3-3-Reporting
     - [3-3-1-Tracking-maturities](3-Governance/3-3-Reporting/3-3-1-Tracking-maturities.md)
     - [3-3-2-Central-vulnerability-management-dashboard](3-Governance/3-3-Reporting/3-3-2-Central-vulnerability-management-dashboard.md)
     - [3-3-3-ASPM](3-Governance/3-3-Reporting/3-3-3-ASPM.md)
     - [3-3-4-Exposure-Management-CTEM](3-Governance/3-3-Reporting/3-3-4-Exposure-Management-CTEM.md)
+    - [3-3-5-OWASP-DSOMM](3-Governance/3-3-Reporting/3-3-5-OWASP-DSOMM.md)
   - [3-4-AI-Governance-and-Risk](3-Governance/3-4-AI-Governance-and-Risk.md)

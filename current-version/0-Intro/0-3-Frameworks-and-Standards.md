@@ -13,7 +13,7 @@ An outcome-focused baseline of secure-development practices, organized into four
 - **PW — Produce Well-Secured Software**: apply secure design, coding, testing, and code review practices. The bulk of SAST, SCA, threat modeling, and testing activities live here.
 - **RV — Respond to Vulnerabilities**: identify, assess, and remediate vulnerabilities discovered after release, including through external disclosure programs.
 
-SSDF says *what* outcomes to achieve, not *how* to build your pipeline — which makes it well suited to regulated environments and US federal procurement (Executive Order 14028 references SSDF directly). Teams use it as a compliance mapping layer over their existing pipeline. The current final version is SSDF 1.1 (February 2022); NIST published a draft SP 800-218 Rev. 1 (SSDF 1.2) for public comment in December 2025, so check for the final text when mapping controls.
+SSDF says *what* outcomes to achieve, not *how* to build your pipeline — which makes it well suited to regulated environments and US federal procurement (Executive Order 14028 references SSDF directly). Teams use it as a compliance mapping layer over their existing pipeline. The current final version is SSDF 1.1 (February 2022); NIST published a draft SP 800-218 Rev. 1 (SSDF 1.2) for public comment in December 2025, so check for the final text when mapping controls. See our dedicated [NIST SSDF Alignment Guide and Master Mapping Matrix](../3-Governance/3-1-Compliance-Auditing/3-1-4-NIST-SSDF-Alignment.md) for full practice-by-practice pipeline mapping.
 
 ### OWASP SAMM — Software Assurance Maturity Model ([owaspsamm.org](https://owaspsamm.org/))
 
@@ -25,7 +25,7 @@ SAMM's primary use is the **assessment**: run SAMM against your organization to 
 
 Zooms into concrete technical activities inside CI/CD and assigns them to maturity levels across dimensions like Build, Deploy, Test, and Culture. Where SAMM sets strategic direction, DSOMM drives day-to-day engineering adoption — it tells you *which specific pipeline activity* to implement next.
 
-For example, DSOMM distinguishes between "secrets are scanned in CI" (level 1) and "secrets are scanned pre-commit with automatic block" (level 2) and "secret rotation is automated and verified" (level 3). This specificity makes it a useful benchmark for platform and AppSec teams.
+For example, DSOMM distinguishes between "secrets are scanned in CI" (level 1) and "secrets are scanned pre-commit with automatic block" (level 2) and "secret rotation is automated and verified" (level 3). This specificity makes it a useful benchmark for platform and AppSec teams. See our dedicated [OWASP DSOMM Technical Matrix & Roadmap](../3-Governance/3-3-Reporting/3-3-5-OWASP-DSOMM.md) for full dimensions and evaluation checklists.
 
 ### SLSA — Supply-chain Levels for Software Artifacts ([slsa.dev](https://slsa.dev/))
 

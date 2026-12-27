@@ -129,12 +129,14 @@ However, when using CI/CD tools to provide automation, keep in mind that the too
     - [3-1-1-Compliance-Auditing](current-version/3-Governance/3-1-Compliance-Auditing/3-1-1-Compliance-Auditing.md)
     - [3-1-2-Policy-as-code](current-version/3-Governance/3-1-Compliance-Auditing/3-1-2-Policy-as-code.md)
     - [3-1-3-Security-benchmarking](current-version/3-Governance/3-1-Compliance-Auditing/3-1-3-Security-benchmarking.md)
+    - [3-1-4-NIST-SSDF-Alignment](current-version/3-Governance/3-1-Compliance-Auditing/3-1-4-NIST-SSDF-Alignment.md)
   - [3-2-Data-protection](current-version/3-Governance/3-2-Data-protection.md)
   - [3-3-Reporting](current-version/3-Governance/3-3-Reporting)
     - [3-3-1-Tracking-maturities](current-version/3-Governance/3-3-Reporting/3-3-1-Tracking-maturities.md)
     - [3-3-2-Central-vulnerability-management-dashboard](current-version/3-Governance/3-3-Reporting/3-3-2-Central-vulnerability-management-dashboard.md)
     - [3-3-3-ASPM](current-version/3-Governance/3-3-Reporting/3-3-3-ASPM.md)
     - [3-3-4-Exposure-Management-CTEM](current-version/3-Governance/3-3-Reporting/3-3-4-Exposure-Management-CTEM.md)
+    - [3-3-5-OWASP-DSOMM](current-version/3-Governance/3-3-Reporting/3-3-5-OWASP-DSOMM.md)
   - [3-4-AI-Governance-and-Risk](current-version/3-Governance/3-4-AI-Governance-and-Risk.md)
 
 ---
