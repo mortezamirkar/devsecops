@@ -37,7 +37,7 @@ A graded framework for build integrity and verifiable provenance. SLSA v1.0 and 
 
 The former Level 4 (two-party review, hermetic and reproducible builds) was removed from the Build Track in v1.0; those properties are now addressed through separate practices and the **Source Track** introduced in v1.2, which covers how source revisions are produced and protected.
 
-In practice, reaching Build Level 2 with GitHub Actions and Sigstore is achievable for most teams and satisfies most current regulatory and customer requirements. Level 3 is the target for critical infrastructure software.
+In practice, reaching Build Level 2 with GitHub Actions and Sigstore is achievable for most teams and satisfies most current regulatory and customer requirements. Level 3 is the target for critical infrastructure software. See our complete [SLSA Framework Guide](../2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-5-SLSA-Framework.md) for provenance generation and automated admission policies.
 
 ### OWASP Top 10 CI/CD Security Risks ([owasp.org](https://owasp.org/www-project-top-10-ci-cd-security-risks/))
 
@@ -48,6 +48,8 @@ The canonical list of risks to the pipeline itself — an important complement t
 - **CICD-SEC-3**: Dependency Chain Abuse (typosquatting, malicious packages)
 - **CICD-SEC-4**: Poisoned Pipeline Execution (PPE) — untrusted code running in a trusted context
 - **CICD-SEC-6**: Insufficient Credential Hygiene — long-lived tokens in environment variables or logs
+
+See our comprehensive [OWASP Top 10 CI/CD Security Risks Playbook](../2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-4-OWASP-Top-10-CICD-Security-Risks.md) for detailed attack vectors, vulnerable workflows, and mitigation configurations across GitHub Actions and Jenkins. Also see [OpenSSF Scorecard and Automated Gates](../2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-6-OpenSSF-Scorecard-and-Automated-Gates.md).
 
 ### OWASP Proactive Controls / ASVS / Top 10
 

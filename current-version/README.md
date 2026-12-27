@@ -62,6 +62,11 @@ If you need earlier editions, see the [old-versions](https://github.com/OWASP/De
       - [2-3-6-1-SBOM](2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-1-SBOM.md)
       - [2-3-6-2-Artifact-Signing-and-Provenance](2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-2-Artifact-Signing-and-Provenance.md)
       - [2-3-6-3-CICD-Pipeline-Security](2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-3-CICD-Pipeline-Security.md)
+      - [2-3-6-4-OWASP-Top-10-CICD-Security-Risks](2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-4-OWASP-Top-10-CICD-Security-Risks.md)
+      - [2-3-6-5-SLSA-Framework](2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-5-SLSA-Framework.md)
+      - [2-3-6-6-OpenSSF-Scorecard-and-Automated-Gates](2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-6-OpenSSF-Scorecard-and-Automated-Gates.md)
+      - [2-3-6-7-CIS-Software-Supply-Chain-Security-Benchmark](2-Process/2-3-Build/2-3-6-Supply-Chain-Security/2-3-6-7-CIS-Software-Supply-Chain-Security-Benchmark.md)
+    - [2-3-7-Zero-Trust-CICD-Architecture](2-Process/2-3-Build/2-3-7-Zero-Trust-CICD-Architecture.md)
   - 2-4-Test
     - [2-4-1-Interactive-Application-Security-Testing](2-Process/2-4-Test/2-4-1-Interactive-Application-Security-Testing.md)
     - [2-4-2-Dynamic-Application-Security-Testing](2-Process/2-4-Test/2-4-2-Dynamic-Application-Security-Testing.md)
