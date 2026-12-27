@@ -36,6 +36,7 @@ If you need earlier editions, see the [old-versions](https://github.com/OWASP/De
   - 2-1-Design
     - [2-1-1-Threat-modeling](2-Process/2-1-Design/2-1-1-Threat-modeling.md)
     - [2-1-2-Secure-design-and-requirements](2-Process/2-1-Design/2-1-2-Secure-design-and-requirements.md)
+    - [2-1-3-Threat-Modeling-as-Code](2-Process/2-1-Design/2-1-3-Threat-Modeling-as-Code.md)
   - 2-2-Develop
     - 2-2-1-Pre-commit
       - [2-2-1-1-Pre-commit](2-Process/2-2-Develop/2-2-1-Pre-commit/2-2-1-1-Pre-commit.md)
@@ -46,6 +47,8 @@ If you need earlier editions, see the [old-versions](https://github.com/OWASP/De
     - [2-2-3-Secure-Code-Review](2-Process/2-2-Develop/2-2-3-Secure-Code-Review.md)
     - [2-2-4-Developer-Workstation-and-Dev-Container-Security](2-Process/2-2-Develop/2-2-4-Developer-Workstation-and-Dev-Container-Security.md)
     - [2-2-5-AI-Agent-and-MCP-Security](2-Process/2-2-Develop/2-2-5-AI-Agent-and-MCP-Security.md)
+    - [2-2-6-AI-DevSecOps-Lifecycle](2-Process/2-2-Develop/2-2-6-AI-DevSecOps-Lifecycle.md)
+    - [2-2-7-OWASP-Top-10-for-LLM-Applications](2-Process/2-2-Develop/2-2-7-OWASP-Top-10-for-LLM-Applications.md)
   - 2-3-Build
     - 2-3-1-Static-Analysis
       - [2-3-1-1-Static-Application-Security-Testing](2-Process/2-3-Build/2-3-1-Static-Analysis/2-3-1-1-Static-Application-Security-Testing.md)
